@@ -6,10 +6,9 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_281008.main) := by
   classical
   rintro ⟨c, hc, h⟩
   obtain ⟨m, hm⟩ := exists_nat_gt (max 2 (32 / c ^ 2))
-  have hm2 : (2 : ℝ) < m := lt_of_le_of_lt (le_max_left _ _) hm
-  have hm0 : 0 < m := by exact_mod_cast (show (0 : ℝ) < m by linarith)
-  have hm1 : 1 ≤ m := by omega
-  have hmR : (0 : ℝ) < m := by exact_mod_cast hm0
+  have hm2 : (2 : ℝ) < m := (le_max_left _ _).trans_lt hm
+  have hmR : (0 : ℝ) < m := by linarith
+  have hm0 : 0 < m := by exact_mod_cast hmR
   let j : Fin m := ⟨0, hm0⟩
   let x (i : Fin m) : ℝ := if i = j then 1 else 0
   have hx (i : Fin m) : 0 ≤ x i ∧ x i ≤ 1 := by
@@ -31,7 +30,7 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_281008.main) := by
       · rw [hthr, Finset.sum_singleton]
         simp [x]
     exact div_le_div_of_nonneg_right (by exact_mod_cast hcard) hmR.le
-  have hbound := h m 1 x (by norm_num) hm1 hx eps heps
+  have hbound := h m 1 x (by norm_num) hm0 hx eps heps
   rw [hmean] at hbound
   let t : ℝ := c * eps ^ 2 / m
   have ht : 0 ≤ t := by dsimp [t]; positivity
@@ -51,11 +50,8 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_281008.main) := by
         (show 0 ≤ (m : ℝ) / 2 - 1 by linarith)]
     nlinarith [mul_le_mul_of_nonneg_left he hc.le]
   have hmc2 : 32 < c ^ 2 * (m : ℝ) := by
-    have hh := lt_of_le_of_lt (le_max_right 2 (32 / c ^ 2)) hm
-    have h' := (div_lt_iff₀ (sq_pos_of_pos hc)).1 hh
-    rwa [mul_comm] at h'
-  have hsq : (c * (m : ℝ) / 4) ^ 2 ≤ t ^ 2 := by
-    have hh : 0 ≤ c * (m : ℝ) / 4 := by positivity
-    nlinarith [mul_nonneg (sub_nonneg.mpr hquarter) (show 0 ≤ t + c * (m : ℝ) / 4 by positivity)]
+    rw [mul_comm]
+    exact (div_lt_iff₀ (sq_pos_of_pos hc)).1 ((le_max_right _ _).trans_lt hm)
+  have hsq : (c * (m : ℝ) / 4) ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ (by positivity) hquarter 2
   have hquad := Real.quadratic_le_exp_of_nonneg ht
   nlinarith [mul_lt_mul_of_pos_right hmc2 hmR]

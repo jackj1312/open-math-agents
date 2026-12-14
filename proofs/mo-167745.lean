@@ -12,23 +12,19 @@ theorem OMA.solution : type_of% @OMA.S_mo_167745.main := by
     let B : Set (E × ℝ) := D ×ˢ {f x}
     have hA : Convex ℝ A := by
       simpa [A] using hf.convex_strict_epigraph
-    have hc : Continuous f := continuousOn_univ.mp (hf.continuousOn isOpen_univ)
-    have hAo : IsOpen A := isOpen_lt (hc.comp continuous_fst) continuous_snd
+    have hAo : IsOpen A := isOpen_lt
+      ((continuousOn_univ.mp (hf.continuousOn isOpen_univ)).comp continuous_fst) continuous_snd
     have hB : Convex ℝ B := hD.prod (convex_singleton (f x))
     have hd : Disjoint A B := by
       rw [Set.disjoint_left]
-      intro p hp hq
-      have hp' : f p.1 < p.2 := hp
+      intro p (hp : f p.1 < p.2) hq
       have hq' : p.1 ∈ D ∧ p.2 = f x := by simpa [B] using hq
-      have hh := (isMinOn_iff.mp hm) p.1 hq'.1
-      linarith [hq'.2]
+      linarith [hq'.2, isMinOn_iff.mp hm p.1 hq'.1]
     obtain ⟨L, u, hL, hU⟩ := geometric_hahn_banach_open hA hAo hB hd
     let g : E →L[ℝ] ℝ := L.comp (ContinuousLinearMap.inl ℝ E ℝ)
     let c : ℝ := L (0, 1)
     have splitL (y : E) (t : ℝ) : L (y,t) = g y + c * t := by
-      have heq : (y,t) = (y,0) + t • ((0,1) : E × ℝ) := by simp
-      rw [heq, map_add, map_smul]
-      change L (y,0) + t • c = g y + c * t
+      rw [show (y,t) = (y,0) + t • ((0,1) : E × ℝ) by simp, map_add, map_smul]
       change L (y,0) + t * c = L (y,0) + c * t
       ring
     have hU' (y : E) (hy : y ∈ D) : u ≤ g y + c * f x := by
@@ -37,20 +33,17 @@ theorem OMA.solution : type_of% @OMA.S_mo_167745.main := by
     have hL' (y : E) (t : ℝ) (ht : f y < t) : g y + c * t < u := by
       rw [← splitL]
       exact hL (y,t) ht
-    have hcn : c < 0 := by
-      have h₁ := hL' x (f x + 1) (by linarith)
-      have h₂ := hU' x hx
-      linarith
+    have hcn : c < 0 := by linarith [hL' x (f x + 1) (by linarith), hU' x hx]
     have hn : 0 < -c := by linarith
     have hw (y : E) : g y + c * f y ≤ u := by
       by_contra! h
       let d := (g y + c * f y - u) / (-c)
       have hdpos : 0 < d := div_pos (by linarith) hn
       have he : d * (-c) = g y + c * f y - u :=
-        div_mul_cancel₀ _ (ne_of_gt hn)
+        div_mul_cancel₀ _ hn.ne'
       have hl := hL' y (f y + d) (by linarith)
       linarith only [he, hl]
-    have hu : u = g x + c * f x := le_antisymm (hU' x hx) (hw x)
+    have hu : u = g x + c * f x := (hU' x hx).antisymm (hw x)
     let q : E →L[ℝ] ℝ := (-c)⁻¹ • g
     let v : E := (InnerProductSpace.toDual ℝ E).symm q
     have hv (y : E) : inner ℝ v (y - x) = (g y - g x) / (-c) := by
@@ -61,10 +54,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_167745.main := by
     refine ⟨v, ?_, ?_⟩
     · intro y
       rw [hv]
-      have hyy := hw y
-      have hq : (g y - g x) / (-c) ≤ f y - f x := by
-        apply (div_le_iff₀ hn).mpr
-        linarith only [hyy, hu]
+      have hq : (g y - g x) / (-c) ≤ f y - f x :=
+        (div_le_iff₀ hn).mpr (by linarith only [hw y, hu])
       linarith
     · intro y hy
       rw [hv]

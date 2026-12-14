@@ -47,12 +47,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_307338.main := by
       intro i hi
       have he := Finset.prod_erase_mul Finset.univ a hi
       rw [hp] at he
-      have hv : (∏ j ∈ Finset.univ.erase i, a j) = r ^ (n + 2) * (r / a i) := by
-        calc
-          (∏ j ∈ Finset.univ.erase i, a j) = r ^ (n + 3) / a i :=
-            (eq_div_iff (ha i).1.ne').2 he
-          _ = _ := by rw [show n + 3 = (n + 2) + 1 by omega, pow_succ]; ring
-      rw [hv]
+      rw [(eq_div_iff (ha i).1.ne').2 he]
       dsimp [c, z]
       ring
     have hconst : areaSq (fun _ : Fin (n + 3) => r) =
@@ -76,12 +71,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_307338.main := by
       have he : z i = 1 := by
         by_contra hne
         linarith [Real.log_lt_sub_one_of_pos (hz i) hne]
-      have hpos : 0 < r / a i := div_pos hr (ha i).1
-      have hrat : r / a i = 1 := by
-        change (r / a i)^2 = 1 at he
-        nlinarith [mul_pos hpos (show 0 < r / a i + 1 by positivity)]
-      have hh := (div_eq_iff (ha i).1.ne').1 hrat
-      linarith
+      have hrat : r / a i = 1 :=
+        (pow_eq_one_iff_of_nonneg (div_pos hr (ha i).1).le two_ne_zero).1 he
+      linarith [(div_eq_iff (ha i).1.ne').1 hrat]
     · intro h
       congr 1
       apply Finset.sum_congr rfl

@@ -1,6 +1,6 @@
 import OMAStatements.S_mo_221918
 
-open Matrix Finset
+open Matrix Finset OMA.S_mo_221918
 
 theorem OMA.solution : type_of% @OMA.S_mo_221918.main := by
   intro k C hk hValid
@@ -27,35 +27,28 @@ theorem OMA.solution : type_of% @OMA.S_mo_221918.main := by
       · simp [hAAT]
       · rw [pow_succ, ih hmpos, hAAT, smul_mul_smul_comm, hAA, smul_smul]
         congr 1
-        have h1 : 2 * (m + 1) - 1 = (2 * m - 1) + 2 := by omega
-        rw [h1, pow_add, sq]
+        rw [show 2 * (m + 1) - 1 = (2 * m - 1) + 2 by omega, pow_add, sq]
         ring
   have htr1 : (A * A.transpose).trace = (n : ℝ) ^ 2 := by
     rw [hAAT, Matrix.trace_smul, htraceA, smul_eq_mul, sq]
   have htr2 : ((A * A.transpose) ^ k).trace = (n : ℝ) ^ (2 * k) := by
     rw [hpow k hk, Matrix.trace_smul, htraceA, smul_eq_mul]
-    have h1 : 2 * k = (2 * k - 1) + 1 := by omega
-    conv_rhs => rw [h1, pow_succ]
+    conv_rhs => rw [show 2 * k = (2 * k - 1) + 1 by omega, pow_succ]
   let st : Fin n → Bool := fun _ => true
   let sf : Fin n → Bool := fun _ => false
-  have hne : st ≠ sf := by
-    intro h
-    have := congr_fun h ⟨0, hn_pos⟩
-    simp [st, sf] at this
-  have hquad_t : OMA.S_mo_221918.quad A st = (n : ℝ) ^ 2 := by
-    simp [OMA.S_mo_221918.quad, OMA.S_mo_221918.sign, A, st, sq]
-  have hquad_f : OMA.S_mo_221918.quad A sf = (n : ℝ) ^ 2 := by
-    simp [OMA.S_mo_221918.quad, OMA.S_mo_221918.sign, A, sf, sq]
+  have hne : st ≠ sf := fun h => by simpa [st, sf] using congr_fun h ⟨0, hn_pos⟩
+  have hquad_t : quad A st = (n : ℝ) ^ 2 := by
+    simp [quad, OMA.S_mo_221918.sign, A, st, sq]
+  have hquad_f : quad A sf = (n : ℝ) ^ 2 := by
+    simp [quad, OMA.S_mo_221918.sign, A, sf, sq]
   have hsum_ge :
-      |OMA.S_mo_221918.quad A st - A.trace| ^ (2 * k) +
-        |OMA.S_mo_221918.quad A sf - A.trace| ^ (2 * k) ≤
-      ∑ s : Fin n → Bool, |OMA.S_mo_221918.quad A s - A.trace| ^ (2 * k) := by
-    have hsub : ({st, sf} : Finset (Fin n → Bool)) ⊆ Finset.univ := Finset.subset_univ _
+      |quad A st - A.trace| ^ (2 * k) +
+        |quad A sf - A.trace| ^ (2 * k) ≤
+      ∑ s : Fin n → Bool, |quad A s - A.trace| ^ (2 * k) := by
     have hle := Finset.sum_le_sum_of_subset_of_nonneg
-      (f := fun s : Fin n → Bool => |OMA.S_mo_221918.quad A s - A.trace| ^ (2 * k))
-      hsub (fun s _ _ => pow_nonneg (abs_nonneg _) _)
-    rw [Finset.sum_pair hne] at hle
-    exact hle
+      (f := fun s : Fin n → Bool => |quad A s - A.trace| ^ (2 * k))
+      (Finset.subset_univ {st, sf}) (fun s _ _ => pow_nonneg (abs_nonneg _) _)
+    rwa [Finset.sum_pair hne] at hle
   have hn_ge2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (show 2 ≤ n by omega)
   have habs : |(n : ℝ) ^ 2 - (n : ℝ)| = (n : ℝ) * ((n : ℝ) - 1) := by
     rw [abs_of_nonneg (by nlinarith)]

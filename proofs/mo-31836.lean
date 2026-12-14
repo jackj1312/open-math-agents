@@ -16,12 +16,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_31836.main := by
   have hL : 0 < L := Nat.lcmUpto_pos N
   let z := χ (L : ℚ)⁻¹
   let a : ℝ := Complex.arg (z : ℂ)
-  have hz : Circle.exp a = z := by
-    apply Circle.ext
-    rw [Circle.coe_exp]
-    have h := Complex.norm_mul_exp_arg_mul_I (z : ℂ)
-    rw [Circle.norm_coe, Complex.ofReal_one, one_mul] at h
-    exact h
+  have hz : Circle.exp a = z := Circle.exp_arg z
   obtain ⟨k, hk, hkN, hp⟩ :=
     Real.exists_nat_abs_mul_sub_round_le (a / t) hN
   let j : ℤ := round ((k : ℝ) * (a / t))
@@ -34,10 +29,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_31836.main := by
     push_cast
     ring
   have hangle : |(k : ℝ) * a - (j : ℝ) * t| < ε := by
-    have he : (k : ℝ) * a - (j : ℝ) * t =
-        t * ((k : ℝ) * (a / t) - (j : ℝ)) := by
-      field_simp
-    rw [he, abs_mul, abs_of_pos ht]
+    rw [show (k : ℝ) * a - (j : ℝ) * t = t * ((k : ℝ) * (a / t) - (j : ℝ)) by field_simp,
+      abs_mul, abs_of_pos ht]
     have hmul := mul_le_mul_of_nonneg_left hp ht.le
     have hb : t * (1 / ((N : ℝ) + 1)) < ε := by
       rw [mul_one_div, div_lt_iff₀ (by positivity)]
@@ -54,11 +47,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_31836.main := by
     change k ∣ (Finset.Icc 1 N).lcm id
     exact Finset.dvd_lcm (Finset.mem_Icc.mpr ⟨hk, hkN⟩)
   obtain ⟨n, hn⟩ := hd
-  have hnpos : 0 < n := by
-    by_contra! h
-    have : n = 0 := by omega
-    simp [this] at hn
-    omega
+  have hnpos : 0 < n := Nat.pos_of_ne_zero (by rintro rfl; omega)
   have hnL : n ≤ L := by
     rw [hn]
     exact Nat.le_mul_of_pos_left _ hk
@@ -73,5 +62,4 @@ theorem OMA.solution : type_of% @OMA.S_mo_31836.main := by
   have hq : (n : ℚ)⁻¹ = k • (L : ℚ)⁻¹ := by
     rw [hn, Nat.cast_mul, nsmul_eq_mul]
     field_simp
-  rw [hq, χ.map_nsmul_eq_pow]
-  exact hsmall
+  rwa [hq, χ.map_nsmul_eq_pow]
