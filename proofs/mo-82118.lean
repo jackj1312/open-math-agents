@@ -8,7 +8,8 @@ theorem mo82118_resp (second : Bool) (r γ : ℝ) (hr : 0 < r) (hγ : 0 < γ) (m
   unfold response
   split_ifs with h0 hs
   · simp
-  · set z := Real.exp (-((2 : ℝ) ^ (((m : ℝ) + 1) / m * r) - 1) / γ) with hz
+  all_goals
+    set z := Real.exp (-((2 : ℝ) ^ (((m : ℝ) + 1) / m * r) - 1) / γ) with hz
     have hz0 : 0 < z := Real.exp_pos _
     have hz1 : z ≤ 1 := by
       rw [hz, Real.exp_le_one_iff]
@@ -19,7 +20,7 @@ theorem mo82118_resp (second : Bool) (r γ : ℝ) (hr : 0 < r) (hγ : 0 < γ) (m
     have hw0 : 0 ≤ (m : ℝ) / ((m : ℝ) + 1) := by positivity
     have hw1 : (m : ℝ) / ((m : ℝ) + 1) ≤ 1 := by
       rw [div_le_one (by positivity)]; linarith
-    have hm : 1 ≤ m := Nat.one_le_iff_ne_zero.mpr h0
+  · have hm : 1 ≤ m := Nat.one_le_iff_ne_zero.mpr h0
     have hzm : z ^ m = z ^ (m - 1) * z := by
       rw [← pow_succ]; congr 1; omega
     have hp0 : 0 ≤ z ^ (m - 1) := pow_nonneg hz0.le _
@@ -29,18 +30,7 @@ theorem mo82118_resp (second : Bool) (r γ : ℝ) (hr : 0 < r) (hγ : 0 < γ) (m
     have hd1 : z ^ (m - 1) - z ^ m ≤ 1 := by
       rw [hzm]; nlinarith
     rw [abs_le]; constructor <;> nlinarith
-  · set z := Real.exp (-((2 : ℝ) ^ (((m : ℝ) + 1) / m * r) - 1) / γ) with hz
-    have hz0 : 0 < z := Real.exp_pos _
-    have hz1 : z ≤ 1 := by
-      rw [hz, Real.exp_le_one_iff]
-      apply div_nonpos_of_nonpos_of_nonneg _ hγ.le
-      have : (1 : ℝ) ≤ (2 : ℝ) ^ (((m : ℝ) + 1) / m * r) :=
-        Real.one_le_rpow (by norm_num) (by positivity)
-      linarith
-    have hw0 : 0 ≤ (m : ℝ) / ((m : ℝ) + 1) := by positivity
-    have hw1 : (m : ℝ) / ((m : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith
-    rw [abs_le]; constructor <;> nlinarith
+  · rw [abs_le]; constructor <;> nlinarith
 
 theorem OMA.solution : type_of% @OMA.S_mo_82118.main := by
   intro n p hp r γ hr hγ second A

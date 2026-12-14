@@ -29,15 +29,11 @@ theorem bnd (a b : ℚ) (r2 : ℚ) (B : ℤ) (hB : 0 ≤ (B:ℚ) - |a|) (hr : r2
   constructor
   · by_contra hx
     push Not at hx
-    have : (x:ℚ) ≤ -(B:ℚ) - 1 := by
-      have : x ≤ -B - 1 := by omega
-      exact_mod_cast this
+    have : (x:ℚ) ≤ -(B:ℚ) - 1 := by exact_mod_cast (show x ≤ -B - 1 by omega)
     nlinarith
   · by_contra hx
     push Not at hx
-    have : (x:ℚ) ≥ (B:ℚ) + 1 := by
-      have : B + 1 ≤ x := by omega
-      exact_mod_cast this
+    have : (x:ℚ) ≥ (B:ℚ) + 1 := by exact_mod_cast (show B + 1 ≤ x by omega)
     nlinarith
 
 theorem row (c : ℚ × ℚ) (r2 : ℚ) (B : ℤ) (n : ℕ)
@@ -53,19 +49,9 @@ theorem row (c : ℚ × ℚ) (r2 : ℚ) (B : ℤ) (n : ℕ)
 
 end P281382
 
+open P281382 in
 theorem OMA.solution : type_of% @OMA.S_mo_281382.main := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact P281382.row _ _ 2 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 7 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 3 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 25 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 3 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 17 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
-  · exact P281382.row _ _ 14 _ (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos])
-      (by norm_num [abs_of_pos]) (by norm_num [abs_of_pos]) (by decide +kernel)
+  refine ⟨row _ _ 2 _ ?_ ?_ ?_ ?_ (by decide +kernel), row _ _ 7 _ ?_ ?_ ?_ ?_ (by decide +kernel),
+    row _ _ 3 _ ?_ ?_ ?_ ?_ (by decide +kernel), row _ _ 25 _ ?_ ?_ ?_ ?_ (by decide +kernel),
+    row _ _ 3 _ ?_ ?_ ?_ ?_ (by decide +kernel), row _ _ 17 _ ?_ ?_ ?_ ?_ (by decide +kernel),
+    row _ _ 14 _ ?_ ?_ ?_ ?_ (by decide +kernel)⟩ <;> norm_num [abs_of_pos]

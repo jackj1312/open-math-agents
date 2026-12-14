@@ -24,19 +24,11 @@ private lemma rel : Relations (D k) := by
     fin_cases j
     · have hh := congrArg (fun d : Der k => d (X 0)) hj
       simpa [D] using hh
-    · have hh := congrArg (fun d : Der k => d (X 1)) hj
+    all_goals
+      have hh := congrArg (fun d : Der k => d (X 1)) hj
       simpa [D, Derivation.smul_apply, smul_eq_mul, hn] using hh
-    · have hh := congrArg (fun d : Der k => d (X 1)) hj
-      simpa [D, Derivation.smul_apply, smul_eq_mul, hn] using hh
-  · apply MvPolynomial.derivation_ext
-    intro i
-    fin_cases i <;> simp [D, Derivation.commutator_apply, Derivation.smul_apply,
-      smul_eq_mul, pderiv_pow, pderiv_X, Pi.single_apply, h2]
-  · apply MvPolynomial.derivation_ext
-    intro i
-    fin_cases i <;> simp [D, Derivation.commutator_apply, Derivation.smul_apply,
-      smul_eq_mul, pderiv_mul, pderiv_pow, pderiv_X, Pi.single_apply, h2]
-  · apply MvPolynomial.derivation_ext
+  iterate 3
+    apply MvPolynomial.derivation_ext
     intro i
     fin_cases i <;> simp [D, Derivation.commutator_apply, Derivation.smul_apply,
       smul_eq_mul, pderiv_mul, pderiv_pow, pderiv_X, Pi.single_apply, h2]

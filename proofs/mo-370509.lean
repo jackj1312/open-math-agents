@@ -34,23 +34,37 @@ lemma a_pos : ∀ n : ℕ, 1 ≤ n → 0 < a n := by
 
 lemma icc_one_four : Finset.Icc 1 4 = ({1, 2, 3, 4} : Finset ℕ) := by decide
 
+lemma cos4 : Real.cos ((4 : ℝ) * Real.pi) = 1 := by
+  rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
+  norm_num
+
+lemma cos5 : Real.cos ((5 : ℝ) * Real.pi) = -1 := by
+  rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
+  norm_num
+
+lemma cos7 : Real.cos ((7 : ℝ) * Real.pi) = -1 := by
+  rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
+  norm_num
+
+lemma sin4 : Real.sin ((4 : ℝ) * Real.pi) = 0 := by
+  rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num]
+  exact Real.sin_int_mul_pi 4
+
+lemma sin5 : Real.sin ((5 : ℝ) * Real.pi) = 0 := by
+  rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num]
+  exact Real.sin_int_mul_pi 5
+
+lemma sin7 : Real.sin ((7 : ℝ) * Real.pi) = 0 := by
+  rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num]
+  exact Real.sin_int_mul_pi 7
+
 lemma c1_eq : C1 4 0 a = 0 := by
   unfold C1
   rw [icc_one_four]
   simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
     OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true,
     a, k, Real.rpow_zero, div_one]
-  have h1 : Real.cos ((2 : ℝ) * Real.pi) = 1 := Real.cos_two_pi
-  have h2 : Real.cos ((4 : ℝ) * Real.pi) = 1 := by
-    rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  have h3 : Real.cos ((5 : ℝ) * Real.pi) = -1 := by
-    rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  have h4 : Real.cos ((7 : ℝ) * Real.pi) = -1 := by
-    rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  norm_num [h1, h2, h3, h4]
+  norm_num [Real.cos_two_pi, cos4, cos5, cos7]
 
 lemma s1_eq : S1 4 0 a = 0 := by
   unfold S1
@@ -58,17 +72,7 @@ lemma s1_eq : S1 4 0 a = 0 := by
   simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
     OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true,
     a, k, Real.rpow_zero, div_one]
-  have h1 : Real.sin ((2 : ℝ) * Real.pi) = 0 := Real.sin_two_pi
-  have h2 : Real.sin ((4 : ℝ) * Real.pi) = 0 := by
-    rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 4
-  have h3 : Real.sin ((5 : ℝ) * Real.pi) = 0 := by
-    rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 5
-  have h4 : Real.sin ((7 : ℝ) * Real.pi) = 0 := by
-    rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 7
-  simp [h1, h2, h3, h4]
+  simp [Real.sin_two_pi, sin4, sin5, sin7]
 
 lemma c2_eq : C2 4 0 a = 0 := by
   unfold C2
@@ -76,17 +80,7 @@ lemma c2_eq : C2 4 0 a = 0 := by
   simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
     OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true,
     a, k, Real.rpow_zero, div_one]
-  have h1 : Real.cos ((2 : ℝ) * Real.pi) = 1 := Real.cos_two_pi
-  have h2 : Real.cos ((4 : ℝ) * Real.pi) = 1 := by
-    rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  have h3 : Real.cos ((5 : ℝ) * Real.pi) = -1 := by
-    rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  have h4 : Real.cos ((7 : ℝ) * Real.pi) = -1 := by
-    rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num, Real.cos_int_mul_pi]
-    norm_num
-  norm_num [h1, h2, h3, h4]
+  norm_num [Real.cos_two_pi, cos4, cos5, cos7]
   ring
 
 lemma s2_eq : S2 4 0 a = 0 := by
@@ -95,21 +89,11 @@ lemma s2_eq : S2 4 0 a = 0 := by
   simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton,
     OfNat.one_ne_ofNat, Nat.reduceEqDiff, or_self, not_false_eq_true,
     a, k, Real.rpow_zero, div_one]
-  have h1 : Real.sin ((2 : ℝ) * Real.pi) = 0 := Real.sin_two_pi
-  have h2 : Real.sin ((4 : ℝ) * Real.pi) = 0 := by
-    rw [show (4 : ℝ) * Real.pi = (4 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 4
-  have h3 : Real.sin ((5 : ℝ) * Real.pi) = 0 := by
-    rw [show (5 : ℝ) * Real.pi = (5 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 5
-  have h4 : Real.sin ((7 : ℝ) * Real.pi) = 0 := by
-    rw [show (7 : ℝ) * Real.pi = (7 : ℤ) * Real.pi by norm_num]
-    exact Real.sin_int_mul_pi 7
-  simp [h1, h2, h3, h4]
+  simp [Real.sin_two_pi, sin4, sin5, sin7]
 
 end OMA.P_mo_370509
 
+open OMA.P_mo_370509 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_370509.main) := by
   intro h
-  exact h 4 0 OMA.P_mo_370509.a (by omega) OMA.P_mo_370509.a_strictMono OMA.P_mo_370509.a_pos
-    OMA.P_mo_370509.c1_eq OMA.P_mo_370509.s1_eq ⟨OMA.P_mo_370509.c2_eq, OMA.P_mo_370509.s2_eq⟩
+  exact h 4 0 a (by omega) a_strictMono a_pos c1_eq s1_eq ⟨c2_eq, s2_eq⟩

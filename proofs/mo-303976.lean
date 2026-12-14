@@ -20,9 +20,9 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_303976.main) := by
   have hle : OMA.S_mo_303976.aut (Set.range (Complex.liftAux _ hJ)) ⊔
       OMA.S_mo_303976.aut (Set.range (Complex.liftAux _ hJ')) ≤ Matrix.GLPos (Fin 2) ℝ := by
     refine sup_le (fun g hg => ?_) (fun g hg => ?_)
-    · have hg' : ∀ x ∈ Set.range (Complex.liftAux _ hJ),
-          Commute (g : Matrix (Fin 2) (Fin 2) ℝ) x := hg
-      have hc := (hg' _ ⟨Complex.I, rfl⟩).eq
+    all_goals
+      have hc := ((show ∀ x ∈ _, Commute (g : Matrix (Fin 2) (Fin 2) ℝ) x from hg) _
+        ⟨Complex.I, rfl⟩).eq
       rw [Complex.liftAux_apply_I] at hc
       have h1 := congrFun (congrFun hc 0) 0
       have h2 := congrFun (congrFun hc 0) 1
@@ -33,28 +33,15 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_303976.main) := by
       show 0 < Matrix.det (g : Matrix (Fin 2) (Fin 2) ℝ)
       have ha : (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1 = (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
         linarith
+      rw [Matrix.det_fin_two, ha] at hd ⊢
+    on_goal 1 =>
       have hb : (g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = -(g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 := by
         linarith
-      rw [Matrix.det_fin_two, ha, hb] at hd ⊢
-      refine lt_of_le_of_ne ?_ (Ne.symm hd)
-      nlinarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0),
-        sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0)]
-    · have hg' : ∀ x ∈ Set.range (Complex.liftAux _ hJ'),
-          Commute (g : Matrix (Fin 2) (Fin 2) ℝ) x := hg
-      have hc := (hg' _ ⟨Complex.I, rfl⟩).eq
-      rw [Complex.liftAux_apply_I] at hc
-      have h1 := congrFun (congrFun hc 0) 0
-      have h2 := congrFun (congrFun hc 0) 1
-      simp [Matrix.mul_apply, Fin.sum_univ_two] at h1 h2
-      have hd : Matrix.det (g : Matrix (Fin 2) (Fin 2) ℝ) ≠ 0 :=
-        ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).ne_zero
-      rw [Matrix.mem_glpos]
-      show 0 < Matrix.det (g : Matrix (Fin 2) (Fin 2) ℝ)
-      have ha : (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1 = (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
-        linarith
+    on_goal 2 =>
       have hb : (g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = -4 * (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 := by
         linarith
-      rw [Matrix.det_fin_two, ha, hb] at hd ⊢
+    all_goals
+      rw [hb] at hd ⊢
       refine lt_of_le_of_ne ?_ (Ne.symm hd)
       nlinarith [sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 0 0),
         sq_nonneg ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 0)]

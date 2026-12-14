@@ -26,22 +26,12 @@ lemma oma2412_hd (lam x : ℝ) :
 open OMA.S_arxiv_2412_12530 in
 theorem OMA.solution : type_of% @OMA.S_arxiv_2412_12530.main := by
   intro lam hlam
-  constructor
+  constructor <;>
   · funext x
     have hc : Real.cosh (lam * x) ≠ 0 := (Real.cosh_pos _).ne'
     have hS : Real.sinh (lam * x) ^ 2 = Real.cosh (lam * x) ^ 2 - 1 := by
       linear_combination -(Real.cosh_sq (lam * x))
-    simp only [miuraMinus, Pi.zero_apply]
-    rw [(oma2412_hd lam x).deriv, oma2412_hk]
-    beta_reduce
-    rw [mul_pow, div_pow, hS]
-    field_simp
-    ring
-  · funext x
-    have hc : Real.cosh (lam * x) ≠ 0 := (Real.cosh_pos _).ne'
-    have hS : Real.sinh (lam * x) ^ 2 = Real.cosh (lam * x) ^ 2 - 1 := by
-      linear_combination -(Real.cosh_sq (lam * x))
-    simp only [miuraPlus, soliton]
+    simp only [miuraMinus, miuraPlus, soliton, Pi.zero_apply]
     rw [(oma2412_hd lam x).deriv, oma2412_hk]
     beta_reduce
     rw [mul_pow, div_pow, hS]

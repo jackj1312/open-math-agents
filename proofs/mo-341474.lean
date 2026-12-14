@@ -47,12 +47,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_341474.main := by
   have hb : 0 < inner ℝ v v := real_inner_self_pos.mpr hv
   have hvu : inner ℝ v u = 0 := by rw [real_inner_comm]; exact huv
   refine ⟨⟨?_, ?_⟩, ?_⟩
-  · rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq,
-      ← real_inner_self_eq_norm_sq]
-    simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
-      real_inner_smul_left, real_inner_smul_right, huv, hvu]
-    ring
-  · rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq,
+  iterate 2
+    rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq,
       ← real_inner_self_eq_norm_sq]
     simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
       real_inner_smul_left, real_inner_smul_right, huv, hvu]
@@ -64,23 +60,13 @@ theorem OMA.solution : type_of% @OMA.S_mo_341474.main := by
       intro hc
       exact hne (by nlinarith [norm_nonneg u, norm_nonneg v, sq_nonneg (‖u‖ - ‖v‖), sq_nonneg (‖u‖ + ‖v‖)])
     rcases lt_or_gt_of_ne hne2 with hlt | hlt
-    · left
-      refine ⟨⟨?_, ?_, ?_⟩, Or.inr (Or.inl ?_)⟩
-      all_goals first
-        | apply OMA.acute_of_inner
-        | apply OMA.obtuse_of_inner
-      all_goals
-        simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
-          inner_neg_left, inner_neg_right,
-          real_inner_smul_left, real_inner_smul_right, huv, hvu]
-        linarith
-    · right
-      refine ⟨Or.inr (Or.inl ?_), ⟨?_, ?_, ?_⟩⟩
-      all_goals first
-        | apply OMA.acute_of_inner
-        | apply OMA.obtuse_of_inner
-      all_goals
-        simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
-          inner_neg_left, inner_neg_right,
-          real_inner_smul_left, real_inner_smul_right, huv, hvu]
-        linarith
+    on_goal 1 => left; refine ⟨⟨?_, ?_, ?_⟩, Or.inr (Or.inl ?_)⟩
+    on_goal 5 => right; refine ⟨Or.inr (Or.inl ?_), ⟨?_, ?_, ?_⟩⟩
+    all_goals first
+      | apply OMA.acute_of_inner
+      | apply OMA.obtuse_of_inner
+    all_goals
+      simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+        inner_neg_left, inner_neg_right,
+        real_inner_smul_left, real_inner_smul_right, huv, hvu]
+      linarith

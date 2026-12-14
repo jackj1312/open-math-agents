@@ -24,20 +24,11 @@ end P11j0Pauli
 
 open OMA.S_mo_387216 in
 theorem OMA.solution : type_of% @OMA.S_mo_387216.main := by
-  have YX : PY * PX = (-Complex.I) • PZ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PX, PY, PZ, Matrix.mul_apply, Fin.sum_univ_two]
-  have XZ : PX * PZ = (-Complex.I) • PY := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PX, PY, PZ, Matrix.mul_apply, Fin.sum_univ_two]
-  have ZZ : PZ * PZ = PI := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PI, PZ, Matrix.mul_apply, Fin.sum_univ_two]
-  have XY : PX * PY = Complex.I • PZ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PX, PY, PZ, Matrix.mul_apply, Fin.sum_univ_two]
-  have YZ : PY * PZ = Complex.I • PX := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PX, PY, PZ, Matrix.mul_apply, Fin.sum_univ_two]
-  have XI : PX * PI = PX := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PX, PI, Matrix.mul_apply, Fin.sum_univ_two]
-  have YY : PY * PY = PI := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [PY, PI, Matrix.mul_apply, Fin.sum_univ_two]
+  obtain ⟨YX, XZ, ZZ, XY, YZ, XI, YY⟩ : PY * PX = (-Complex.I) • PZ ∧ PX * PZ = (-Complex.I) • PY ∧
+      PZ * PZ = PI ∧ PX * PY = Complex.I • PZ ∧ PY * PZ = Complex.I • PX ∧ PX * PI = PX ∧
+      PY * PY = PI := by
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [PX, PY, PZ, PI, Matrix.mul_apply, Fin.sum_univ_two]
   refine ⟨?_, ?_, ?_⟩
   · rw [P11j0Pauli.mixed, YX, XZ, ZZ, P11j0Pauli.smul_left, P11j0Pauli.smul_mid, smul_smul]
     simp

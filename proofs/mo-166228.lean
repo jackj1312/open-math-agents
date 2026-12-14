@@ -38,52 +38,31 @@ private theorem solution_aux :
   · intro p hp
     refine ⟨hp, ?_⟩
     rcases hp with rfl | rfl | rfl | rfl
-    · refine not_mem_convexHull_of_linear (-1) (-1) (-1) ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear 1 (-1) 0 ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear 1 1 1 ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear (-1) 1 0 ?_ (by norm_num)
+    on_goal 1 => refine not_mem_convexHull_of_linear (-1) (-1) (-1) ?_ (by norm_num)
+    on_goal 2 => refine not_mem_convexHull_of_linear 1 (-1) 0 ?_ (by norm_num)
+    on_goal 3 => refine not_mem_convexHull_of_linear 1 1 1 ?_ (by norm_num)
+    on_goal 4 => refine not_mem_convexHull_of_linear (-1) 1 0 ?_ (by norm_num)
+    all_goals
       rintro q ⟨hq, hne⟩
       rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
   · intro p hp
     refine ⟨hp, ?_⟩
     rcases hp with rfl | rfl | rfl | rfl
-    · refine not_mem_convexHull_of_linear (-1) (-1) (-3) ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear 1 (-1) 2 ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear 1 1 3 ?_ (by norm_num)
-      rintro q ⟨hq, hne⟩
-      rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
-    · refine not_mem_convexHull_of_linear (-1) 1 (-2) ?_ (by norm_num)
+    on_goal 1 => refine not_mem_convexHull_of_linear (-1) (-1) (-3) ?_ (by norm_num)
+    on_goal 2 => refine not_mem_convexHull_of_linear 1 (-1) 2 ?_ (by norm_num)
+    on_goal 3 => refine not_mem_convexHull_of_linear 1 1 3 ?_ (by norm_num)
+    on_goal 4 => refine not_mem_convexHull_of_linear (-1) 1 (-2) ?_ (by norm_num)
+    all_goals
       rintro q ⟨hq, hne⟩
       rcases hq with rfl | rfl | rfl | rfl <;> first | exact absurd rfl hne | norm_num
   · intro p hp hcorner
     apply hcorner.2
     rcases hp with rfl | rfl | rfl | rfl
-    · refine mem_convexHull_of_seg (q := (0, 0)) (r := (3, 0)) ?_ ?_ (2 / 3) (1 / 3)
-        (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
-      · exact ⟨Or.inl (by simp [G₁]), by simp⟩
-      · exact ⟨Or.inr (by simp [G₂]), by simp⟩
-    · refine mem_convexHull_of_seg (q := (0, 1)) (r := (3, 1)) ?_ ?_ (2 / 3) (1 / 3)
-        (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
-      · exact ⟨Or.inl (by simp [G₁]), by simp⟩
-      · exact ⟨Or.inr (by simp [G₂]), by simp⟩
-    · refine mem_convexHull_of_seg (q := (0, 0)) (r := (3, 0)) ?_ ?_ (1 / 3) (2 / 3)
-        (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
-      · exact ⟨Or.inl (by simp [G₁]), by simp⟩
-      · exact ⟨Or.inr (by simp [G₂]), by simp⟩
-    · refine mem_convexHull_of_seg (q := (0, 1)) (r := (3, 1)) ?_ ?_ (1 / 3) (2 / 3)
-        (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
-      · exact ⟨Or.inl (by simp [G₁]), by simp⟩
-      · exact ⟨Or.inr (by simp [G₂]), by simp⟩
+    on_goal 1 => refine mem_convexHull_of_seg (q := (0, 0)) (r := (3, 0)) ?_ ?_ (2 / 3) (1 / 3) (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
+    on_goal 3 => refine mem_convexHull_of_seg (q := (0, 1)) (r := (3, 1)) ?_ ?_ (2 / 3) (1 / 3) (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
+    on_goal 5 => refine mem_convexHull_of_seg (q := (0, 0)) (r := (3, 0)) ?_ ?_ (1 / 3) (2 / 3) (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
+    on_goal 7 => refine mem_convexHull_of_seg (q := (0, 1)) (r := (3, 1)) ?_ ?_ (1 / 3) (2 / 3) (by norm_num) (by norm_num) (by norm_num) (by ext <;> norm_num)
+    all_goals exact ⟨by simp [G₁, G₂], by simp⟩
 
 end Proof
 

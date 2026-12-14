@@ -6,26 +6,18 @@ theorem OMA.solution : type_of% @OMA.S_mo_134188.main := by
   intro n φ X Φ Ω
   constructor
   · rintro ⟨h_ne, hΦ, hΩ⟩
+    have h_row : ∀ i, rowForm φ X (fun k => Ω 0 / Ω k) i = Ω 0 * Φ i := by
+      intro i
+      simp only [rowForm, hΦ i, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have hΩk : Ω k ≠ 0 := (h_ne k).2
+      field_simp
+    have hr_ne : ∀ i, rowForm φ X (fun k => Ω 0 / Ω k) i ≠ 0 := fun i => by
+      rw [h_row]
+      exact mul_ne_zero (h_ne 0).2 (h_ne i).1
     refine ⟨fun j => Ω 0 / Ω j, (Ω 0)⁻¹, inv_ne_zero (h_ne 0).2, div_self (h_ne 0).2, ?_, ?_, ?_⟩
-    · refine ⟨fun j => div_ne_zero (h_ne 0).2 (h_ne j).2, ?_, ?_⟩
-      · intro i
-        have h_eq : rowForm φ X (fun j => Ω 0 / Ω j) i = Ω 0 * Φ i := by
-          simp only [rowForm, hΦ i, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          have hΩj : Ω j ≠ 0 := (h_ne j).2
-          field_simp
-        rw [h_eq]
-        exact mul_ne_zero (h_ne 0).2 (h_ne i).1
+    · refine ⟨fun j => div_ne_zero (h_ne 0).2 (h_ne j).2, hr_ne, ?_⟩
       · intro j
-        have hr_ne : ∀ i, rowForm φ X (fun k => Ω 0 / Ω k) i ≠ 0 := by
-          intro i
-          have h_eq : rowForm φ X (fun k => Ω 0 / Ω k) i = Ω 0 * Φ i := by
-            simp only [rowForm, hΦ i, Finset.mul_sum]
-            refine Finset.sum_congr rfl fun k _ => ?_
-            have hΩk : Ω k ≠ 0 := (h_ne k).2
-            field_simp
-          rw [h_eq]
-          exact mul_ne_zero (h_ne 0).2 (h_ne i).1
         have hP_ne : (∏ i, rowForm φ X (fun k => Ω 0 / Ω k) i) ≠ 0 :=
           Finset.prod_ne_zero_iff.mpr fun i _ => hr_ne i
         have h_erase : ∀ i, ∏ h ∈ Finset.univ.erase i, rowForm φ X (fun k => Ω 0 / Ω k) h =
@@ -34,12 +26,6 @@ theorem OMA.solution : type_of% @OMA.S_mo_134188.main := by
           rw [eq_div_iff (hr_ne i), mul_comm]
           exact Finset.mul_prod_erase Finset.univ (fun h => rowForm φ X (fun k => Ω 0 / Ω k) h) (Finset.mem_univ i)
         simp_rw [h_erase]
-        have h_row : ∀ i, rowForm φ X (fun k => Ω 0 / Ω k) i = Ω 0 * Φ i := by
-          intro i
-          simp only [rowForm, hΦ i, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun k _ => ?_
-          have hΩk : Ω k ≠ 0 := (h_ne k).2
-          field_simp
         have h_sum : (∑ i, φ i j * X i * ((∏ h, rowForm φ X (fun k => Ω 0 / Ω k) h) / rowForm φ X (fun k => Ω 0 / Ω k) i)) =
             (∏ h, rowForm φ X (fun k => Ω 0 / Ω k) h) * (Ω 0)⁻¹ * (∑ i, φ i j * X i / Φ i) := by
           rw [Finset.mul_sum]

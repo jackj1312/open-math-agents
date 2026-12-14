@@ -1,6 +1,8 @@
 import OMAStatements.S_mo_371353
 import Mathlib
 
+open OMA.S_mo_371353
+
 theorem OMA.aux371353_iff {F V : Type*} [Field F] [AddCommGroup V] [Module F V] {k : ℕ}
     (W : Fin k → Submodule F V) (P : Fin k → V → Bool) (hP : ∀ i v, v ∈ W i ↔ P i v = true) :
     OMA.S_mo_371353.IsIrredundantCover W ↔
@@ -12,16 +14,16 @@ theorem OMA.aux371353_iff {F V : Type*} [Field F] [AddCommGroup V] [Module F V] 
     Submodule.mem_iInf, hP]
 
 abbrev OMA.aux371353_P1 : Fin 4 → (Fin 3 → ZMod 2) → Bool :=
-  ![fun v => decide (∃ c d : ZMod 2, c • OMA.S_mo_371353.x + d • OMA.S_mo_371353.y = v),
-    fun v => decide (∃ c d : ZMod 2, c • OMA.S_mo_371353.x + d • OMA.S_mo_371353.z = v),
-    fun v => decide (∃ c d : ZMod 2, c • OMA.S_mo_371353.y + d • OMA.S_mo_371353.z = v),
-    fun v => decide (∃ c : ZMod 2, c • (OMA.S_mo_371353.x + OMA.S_mo_371353.y + OMA.S_mo_371353.z) = v)]
+  ![fun v => decide (∃ c d : ZMod 2, c • x + d • y = v),
+    fun v => decide (∃ c d : ZMod 2, c • x + d • z = v),
+    fun v => decide (∃ c d : ZMod 2, c • y + d • z = v),
+    fun v => decide (∃ c : ZMod 2, c • (x + y + z) = v)]
 
 abbrev OMA.aux371353_P2 : Fin 4 → (Fin 3 → ZMod 2) → Bool :=
-  ![fun v => decide (∃ c d : ZMod 2, c • OMA.S_mo_371353.x + d • OMA.S_mo_371353.y = v),
-    fun v => decide (∃ c d : ZMod 2, c • OMA.S_mo_371353.x + d • OMA.S_mo_371353.z = v),
-    fun v => decide (∃ c : ZMod 2, c • (OMA.S_mo_371353.y + OMA.S_mo_371353.z) = v),
-    fun v => decide (∃ c : ZMod 2, c • (OMA.S_mo_371353.x + OMA.S_mo_371353.y + OMA.S_mo_371353.z) = v)]
+  ![fun v => decide (∃ c d : ZMod 2, c • x + d • y = v),
+    fun v => decide (∃ c d : ZMod 2, c • x + d • z = v),
+    fun v => decide (∃ c : ZMod 2, c • (y + z) = v),
+    fun v => decide (∃ c : ZMod 2, c • (x + y + z) = v)]
 
 theorem OMA.solution : type_of% @OMA.S_mo_371353.main := by
   constructor

@@ -18,25 +18,21 @@ theorem OMA.solution : type_of% @OMA.S_mo_180654.main := by
     have := congrFun hst x
     rw [Bool.eq_iff_iff, OMA.mem_membership, OMA.mem_membership] at this
     exact this
+  have h1 (x : X) : Continuous fun st : TopologicalSpace.Closeds X × TopologicalSpace.Closeds X =>
+      (OMA.S_mo_180654.membership st.1 x, OMA.S_mo_180654.membership st.2 x) :=
+    ((continuous_apply x).comp (hc.comp continuous_fst)).prodMk
+      ((continuous_apply x).comp (hc.comp continuous_snd))
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact (Topology.IsEmbedding.mk ⟨hind⟩ hinj).t2Space
   · rw [hind]
     refine continuous_induced_rng.2 (continuous_pi fun x => ?_)
-    have h1 : Continuous fun st : TopologicalSpace.Closeds X × TopologicalSpace.Closeds X =>
-        (OMA.S_mo_180654.membership st.1 x, OMA.S_mo_180654.membership st.2 x) :=
-      ((continuous_apply x).comp (hc.comp continuous_fst)).prodMk
-        ((continuous_apply x).comp (hc.comp continuous_snd))
-    have h2 := (continuous_of_discreteTopology (f := fun p : Bool × Bool => p.1 && p.2)).comp h1
+    have h2 := (continuous_of_discreteTopology (f := fun p : Bool × Bool => p.1 && p.2)).comp (h1 x)
     convert h2 using 2 with st
     rw [Bool.eq_iff_iff]
     simp [OMA.mem_membership]
   · rw [hind]
     refine continuous_induced_rng.2 (continuous_pi fun x => ?_)
-    have h1 : Continuous fun st : TopologicalSpace.Closeds X × TopologicalSpace.Closeds X =>
-        (OMA.S_mo_180654.membership st.1 x, OMA.S_mo_180654.membership st.2 x) :=
-      ((continuous_apply x).comp (hc.comp continuous_fst)).prodMk
-        ((continuous_apply x).comp (hc.comp continuous_snd))
-    have h2 := (continuous_of_discreteTopology (f := fun p : Bool × Bool => p.1 || p.2)).comp h1
+    have h2 := (continuous_of_discreteTopology (f := fun p : Bool × Bool => p.1 || p.2)).comp (h1 x)
     convert h2 using 2 with st
     rw [Bool.eq_iff_iff]
     simp [OMA.mem_membership]
