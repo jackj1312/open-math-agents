@@ -591,10 +591,6 @@ namespace StronglyNormalizing
 
 variable {S : Type u}
 
-theorem apps_head {f : Expr S} {as : List (Expr S)}
-    (h : StronglyNormalizing (f.apps as)) : StronglyNormalizing f :=
-  of_map (fun h => h.apps as) h
-
 end StronglyNormalizing
 
 namespace Expr
@@ -614,24 +610,6 @@ inductive Subterm : Expr S → Expr S → Prop
 
 namespace Child
 variable {M N M' : Expr S}
-theorem beta_lift (h : Child M N) (hr : Beta M M') :
-    ∃ N', Beta N N' ∧ Child M' N' := by
-  cases h with
-  | app_left f a => exact ⟨_,.app_left hr,.app_left _ _⟩
-  | app_right f a => exact ⟨_,.app_right hr,.app_right _ _⟩
-  | lam_domain D m => exact ⟨_,.lam_domain hr,.lam_domain _ _⟩
-  | lam_body D m => exact ⟨_,.lam_body hr,.lam_body _ _⟩
-  | pi_domain D E => exact ⟨_,.pi_domain hr,.pi_domain _ _⟩
-  | pi_body D E => exact ⟨_,.pi_body hr,.pi_body _ _⟩
-
-theorem sn (h : Child M N) (hs : StronglyNormalizing N) : StronglyNormalizing M := by
-  cases h with
-  | app_left => exact hs.app_left
-  | app_right => exact hs.app_right
-  | lam_domain => exact hs.lam_domain
-  | lam_body => exact hs.lam_body
-  | pi_domain => exact hs.pi_domain
-  | pi_body => exact hs.pi_body
 end Child
 
 namespace Subterm
@@ -641,21 +619,6 @@ theorem trans (h : Subterm M N) (h' : Subterm N L) : Subterm M L := by
   | refl => exact h
   | tail _ hc ih => exact .tail ih hc
 
-theorem of_child (h : Child M N) : Subterm M N := .tail (.refl M) h
-
-theorem beta_lift (h : Subterm M N) (hr : Beta M M') :
-    ∃ N', Beta N N' ∧ Subterm M' N' := by
-  induction h with
-  | refl => exact ⟨_,hr,.refl _⟩
-  | tail h hc ih =>
-    obtain ⟨N',hr',hs'⟩ := ih
-    obtain ⟨L',hr'',hc'⟩ := hc.beta_lift hr'
-    exact ⟨L',hr'',.tail hs' hc'⟩
-
-theorem sn (h : Subterm M N) (hs : StronglyNormalizing N) : StronglyNormalizing M := by
-  induction h with
-  | refl => exact hs
-  | tail h hc ih => exact ih (hc.sn hs)
 end Subterm
 end Expr
 
@@ -1355,31 +1318,12 @@ variable {S : Type u}
 def ProperPart (N M : Expr S) : Prop := ∃ K, Child K M ∧ Subterm N K
 namespace ProperPart
 variable {N M L : Expr S}
-theorem child (h : Child N M) : ProperPart N M := ⟨N,h,.refl N⟩
-theorem subterm (h : ProperPart N M) : Subterm N M := by
-  obtain ⟨K,hK,hN⟩ := h
-  exact .tail hN hK
-theorem trans_right (h : ProperPart N M) (hML : Subterm M L) : ProperPart N L := by
-  induction hML with
-  | refl => exact h
-  | tail hML hL ih => exact ⟨_,hL,h.subterm.trans hML⟩
 end ProperPart
 namespace Subterm
 variable {M : Expr S}
-theorem apps_head (ns : List (Expr S)) : Subterm M (M.apps ns) := by
-  induction ns generalizing M with
-  | nil => exact .refl M
-  | cons n ns ih => exact (of_child (.app_left M n)).trans (ih (M := .app M n))
 end Subterm
 namespace ProperPart
 variable {M n : Expr S} {ns : List (Expr S)}
-theorem apps_arg (hn : n ∈ ns) : ProperPart n (M.apps ns) := by
-  induction ns generalizing M with
-  | nil => cases hn
-  | cons a ns ih =>
-    rcases List.mem_cons.mp hn with rfl | hn
-    · exact (child (.app_right M n)).trans_right (Subterm.apps_head ns)
-    · exact ih hn
 end ProperPart
 @[simp] theorem subst_apps (M : Expr S) (ns : List (Expr S)) (σ : Nat → Expr S) :
     (M.apps ns).subst σ = (M.subst σ).apps (ns.map (Expr.subst σ)) := by
@@ -1390,25 +1334,6 @@ end Expr
 
 namespace HasType
 variable {S : Type u} {P : Specification S} {Γ : List (Expr S)}
-theorem apps_head {M T : Expr S} {ns : List (Expr S)} (h : HasType P Γ (M.apps ns) T) :
-    ∃ A, HasType P Γ M A := by
-  induction ns generalizing M T with
-  | nil => exact ⟨T,h⟩
-  | cons n ns ih =>
-    obtain ⟨A,hA⟩ := ih h
-    obtain ⟨D,E,hf,_,_⟩ := hA.generation_app
-    exact ⟨_,hf⟩
-
-theorem apps_arg {M T n : Expr S} {ns : List (Expr S)}
-    (h : HasType P Γ (M.apps ns) T) (hn : n ∈ ns) : ∃ A, HasType P Γ n A := by
-  induction ns generalizing M T with
-  | nil => cases hn
-  | cons a ns ih =>
-    rcases List.mem_cons.mp hn with rfl | hn
-    · obtain ⟨T,hT⟩ := h.apps_head (M := .app M n) (ns := ns)
-      obtain ⟨D,E,_,ha,_⟩ := hT.generation_app
-      exact ⟨D,ha⟩
-    · exact ih h hn
 end HasType
 
 /-- The syntactic application principle implying strong normalization.
