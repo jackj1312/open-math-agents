@@ -43,59 +43,21 @@ theorem prime_of_noDiv {p fuel : ℕ} (hp : 2 ≤ p) (hf : p < (2 + fuel) * (2 +
     omega
   exact noDiv_sound p fuel 2 h p.minFac h2 hlt (by rw [sq] at hm; exact hm) (Nat.minFac_dvd p)
 
+theorem pr (p : ℕ) (h : 2 ≤ p ∧ p < (2 + 40000) * (2 + 40000) ∧ noDiv p 40000 2 = true) : p.Prime :=
+  prime_of_noDiv h.1 h.2.1 h.2.2
+
 end OMA.P_oeis_a086552_R1_H1
 
 open OMA.P_oeis_a086552_R1_H1 in
 theorem OMA.solution : OMA.R_oeis_a086552_R1.H1 := by
   intro n hn1 hn25
-  interval_cases n
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 3) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 4) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 6) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨7, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 14) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 13) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 19) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨5, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 35) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨7, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 59) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨5, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 71) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 78) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨5, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 143) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨31, prime_of_noDiv (fuel := 5) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 503) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨5, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 286) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨79, prime_of_noDiv (fuel := 8) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 1608) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨17, prime_of_noDiv (fuel := 4) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 1055) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨7, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 957) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨3, prime_of_noDiv (fuel := 1) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 886) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨61, prime_of_noDiv (fuel := 7) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 5655) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨17, prime_of_noDiv (fuel := 4) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 4222) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨7, prime_of_noDiv (fuel := 2) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 3831) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨83, prime_of_noDiv (fuel := 9) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 18658) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨13, prime_of_noDiv (fuel := 3) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 10442) (by norm_num) (by norm_num) (by decide +kernel)⟩
-  · exact ⟨83, prime_of_noDiv (fuel := 9) (by norm_num) (by norm_num) (by decide +kernel),
-      by norm_num, prime_of_noDiv (fuel := 37316) (by norm_num) (by norm_num) (by decide +kernel)⟩
+  interval_cases n <;> first
+    | (refine ⟨3, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨7, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨5, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨31, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨79, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨17, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨61, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨83, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)
+    | (refine ⟨13, pr _ ?_, ?_, pr _ ?_⟩ <;> decide +kernel)

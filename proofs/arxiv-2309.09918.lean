@@ -50,21 +50,16 @@ theorem OMA.solution : type_of% @OMA.S_arxiv_2309_09918.main := by
   intro w v u H
   have hw1 : 1 ≤ w := by
     rcases H with ⟨h, -, -⟩ | ⟨h, -, -⟩ <;> omega
-  have hpos : ∀ l : List ℤ, (∀ x ∈ l, 0 < x) → ∀ x ∈ l, 0 < x := fun _ h => h
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hv hu
     refine ⟨rfl, ?_⟩
-    intro x hx
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-    rcases hx with rfl | rfl | rfl <;> omega
+    simp <;> omega
   · intro hv hu
     subst hv
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) 1 (2 * u) (by omega) (by omega), OMA.P2309.c2 (2 * w + 1) (-2 * u - 1) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     subst hu
     have hw : w = 1 := by
@@ -75,16 +70,12 @@ theorem OMA.solution : type_of% @OMA.S_arxiv_2309_09918.main := by
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * 1) v (2 * -1) (by omega) (by omega), OMA.P2309.c3 2 (v - 1) 2 (by omega) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) v (2 * u) (by omega) (by nlinarith), OMA.P2309.c4 (2 * w) (v - 1) 1 (-2 * u - 1) (by omega) (by omega) (by nlinarith)]
       exact OMA.P2309.eqfrac _ _ _ _ (by nlinarith) (by nlinarith) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     subst hv
     have hw : 2 ≤ w := by
@@ -94,32 +85,24 @@ theorem OMA.solution : type_of% @OMA.S_arxiv_2309_09918.main := by
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) (-1) (2 * u) (by omega) (by omega), OMA.P2309.c3 (2 * w - 2) 1 (2 * u - 2) (by omega) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     subst hv
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) (-2) (2 * u) (by omega) (by omega), OMA.P2309.c3 (2 * w - 1) 2 (2 * u - 1) (by omega) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) v (2 * u) (by omega) (by nlinarith), OMA.P2309.c5 (2 * w - 1) 1 (-v - 2) 1 (2 * u - 1) (by omega) (by omega) (by nlinarith) (by nlinarith)]
       exact OMA.P2309.eqfrac _ _ _ _ (by nlinarith) (by nlinarith) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     subst hv
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) (-1) (2 * u) (by omega) (by omega), OMA.P2309.c2 (2 * w - 1) (-2 * u + 1) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     subst hu
     have hw : w = 1 := by
@@ -130,13 +113,9 @@ theorem OMA.solution : type_of% @OMA.S_arxiv_2309_09918.main := by
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * 1) v (2 * -1) (by omega) (by omega), OMA.P2309.c4 1 1 (-v - 1) 2 (by omega) (by omega) (by omega)]
       exact OMA.P2309.eqfrac _ _ _ _ (by omega) (by omega) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl | rfl <;> omega
+    · simp <;> omega
   · intro hv hu
     refine ⟨?_, ?_⟩
     · rw [OMA.P2309.c3 (2 * w) v (2 * u) (by omega) (by nlinarith), OMA.P2309.c4 (2 * w - 1) 1 (-v - 1) (-2 * u) (by omega) (by nlinarith) (by nlinarith)]
       exact OMA.P2309.eqfrac _ _ _ _ (by nlinarith) (by nlinarith) (by ring)
-    · intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl | rfl <;> omega
+    · simp <;> omega

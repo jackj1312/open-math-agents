@@ -64,75 +64,43 @@ theorem P106453 : Nat.Prime 106453 := by
   refine cert 106453 6 [2, 2, 3, 3, 2957] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P115613 : Nat.Prime 115613 := by
   refine cert 115613 2 [2, 2, 7, 4129] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P158449 : Nat.Prime 158449 := by
   refine cert 158449 19 [2, 2, 2, 2, 3, 3301] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P200003 : Nat.Prime 200003 := by
   refine cert 200003 2 [2, 11, 9091] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl <;> norm_num
 
 theorem P347489 : Nat.Prime 347489 := by
   refine cert 347489 3 [2, 2, 2, 2, 2, 10859] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P622669 : Nat.Prime 622669 := by
   refine cert 622669 2 [2, 2, 3, 19, 2731] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P633797 : Nat.Prime 633797 := by
   refine cert 633797 2 [2, 2, 158449] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · exact P158449
+  rcases hq with rfl|rfl|rfl <;> first | exact P158449 | norm_num
 
 theorem P694979 : Nat.Prime 694979 := by
   refine cert 694979 2 [2, 347489] (by decide +kernel) ?_ (by decide +kernel)
@@ -146,62 +114,31 @@ theorem P800281 : Nat.Prime 800281 := by
   refine cert 800281 21 [2, 2, 2, 3, 3, 3, 3, 5, 13, 19] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P1312177 : Nat.Prime 1312177 := by
   refine cert 1312177 5 [2, 2, 2, 2, 3, 27337] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P2113511 : Nat.Prime 2113511 := by
   refine cert 2113511 7 [2, 5, 7, 109, 277] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P2184859 : Nat.Prime 2184859 := by
   refine cert 2184859 2 [2, 3, 3, 13, 9337] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P3260591 : Nat.Prime 3260591 := by
   refine cert 3260591 11 [2, 5, 19, 131, 131] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P4227023 : Nat.Prime 4227023 := by
   refine cert 4227023 5 [2, 2113511] (by decide +kernel) ?_ (by decide +kernel)
@@ -215,340 +152,163 @@ theorem P5882353 : Nat.Prime 5882353 := by
   refine cert 5882353 15 [2, 2, 2, 2, 3, 7, 7, 41, 61] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P6023153 : Nat.Prime 6023153 := by
   refine cert 6023153 3 [2, 2, 2, 2, 19, 19813] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P7000003 : Nat.Prime 7000003 := by
   refine cert 7000003 2 [2, 3, 3, 157, 2477] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P7524707 : Nat.Prime 7524707 := by
   refine cert 7524707 2 [2, 7, 109, 4931] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P43088699 : Nat.Prime 43088699 := by
   refine cert 43088699 2 [2, 31, 694979] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · exact P694979
+  rcases hq with rfl|rfl|rfl <;> first | exact P694979 | norm_num
 
 theorem P45403639 : Nat.Prime 45403639 := by
   refine cert 45403639 6 [2, 3, 7, 593, 1823] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P46181623 : Nat.Prime 46181623 := by
   refine cert 46181623 3 [2, 3, 17, 17, 26633] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P66666667 : Nat.Prime 66666667 := by
   refine cert 66666667 3 [2, 3, 11, 73, 101, 137] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P99990001 : Nat.Prime 99990001 := by
   refine cert 99990001 13 [2, 2, 2, 2, 3, 3, 5, 5, 5, 5, 11, 101] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P177676801 : Nat.Prime 177676801 := by
   refine cert 177676801 23 [2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 5, 7, 661] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P200000033 : Nat.Prime 200000033 := by
   refine cert 200000033 3 [2, 2, 2, 2, 2, 97, 64433] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P201450463 : Nat.Prime 201450463 := by
   refine cert 201450463 3 [2, 3, 31, 83, 13049] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P503875969 : Nat.Prime 503875969 := by
   refine cert 503875969 23 [2, 2, 2, 2, 2, 2, 2, 3, 1312177] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P1312177
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P1312177 | norm_num
 
 theorem P550000001 : Nat.Prime 550000001 := by
   refine cert 550000001 7 [2, 2, 2, 2, 2, 2, 2, 5, 5, 5, 5, 5, 5, 5, 5, 11] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P642507497 : Nat.Prime 642507497 := by
   refine cert 642507497 3 [2, 2, 2, 19, 4227023] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P4227023
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P4227023 | norm_num
 
 theorem P646330423 : Nat.Prime 646330423 := by
   refine cert 646330423 3 [2, 3, 173, 622669] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P622669
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P622669 | norm_num
 
 theorem P1822410991 : Nat.Prime 1822410991 := by
   refine cert 1822410991 3 [2, 3, 3, 5, 61, 137, 2423] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P2000000011 : Nat.Prime 2000000011 := by
   refine cert 2000000011 2 [2, 3, 5, 66666667] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P66666667
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P66666667 | norm_num
 
 theorem P2547279793 : Nat.Prime 2547279793 := by
   refine cert 2547279793 5 [2, 2, 2, 2, 3, 3, 3, 79, 101, 739] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P6817384543 : Nat.Prime 6817384543 := by
   refine cert 6817384543 3 [2, 3, 151, 7524707] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P7524707
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P7524707 | norm_num
 
 theorem P10245462533 : Nat.Prime 10245462533 := by
   refine cert 10245462533 2 [2, 2, 24061, 106453] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P106453
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P106453 | norm_num
 
 theorem P11000000021 : Nat.Prime 11000000021 := by
   refine cert 11000000021 2 [2, 2, 5, 550000001] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P550000001
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P550000001 | norm_num
 
 theorem P13788887533 : Nat.Prime 13788887533 := by
   refine cert 13788887533 5 [2, 2, 3, 7, 7, 37, 633797] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P633797
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P633797 | norm_num
 
 theorem P44776119403 : Nat.Prime 44776119403 := by
   refine cert 44776119403 5 [2, 3, 3, 7, 59, 6023153] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P6023153
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P6023153 | norm_num
 
 theorem P49038797077 : Nat.Prime 49038797077 := by
   refine cert 49038797077 2 [2, 2, 3, 23, 177676801] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P177676801
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P177676801 | norm_num
 
 theorem P790569415043 : Nat.Prime 790569415043 := by
   refine cert 790569415043 2 [2, 11, 103, 107, 3260591] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P3260591
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P3260591 | norm_num
 
 theorem P1300000000021 : Nat.Prime 1300000000021 := by
   refine cert 1300000000021 13 [2, 2, 3, 5, 43, 503875969] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P503875969
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P503875969 | norm_num
 
 theorem P1581138830087 : Nat.Prime 1581138830087 := by
   refine cert 1581138830087 5 [2, 790569415043] (by decide +kernel) ?_ (by decide +kernel)
@@ -562,25 +322,13 @@ theorem P2000000000003 : Nat.Prime 2000000000003 := by
   refine cert 2000000000003 2 [2, 73, 137, 99990001] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P99990001
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P99990001 | norm_num
 
 theorem P7087795205191 : Nat.Prime 7087795205191 := by
   refine cert 7087795205191 7 [2, 3, 5, 7, 257, 379, 419, 827] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P10678391959799 : Nat.Prime 10678391959799 := by
   refine cert 10678391959799 7 [2, 115613, 46181623] (by decide +kernel) ?_ (by decide +kernel)
@@ -595,235 +343,109 @@ theorem P20000000000021 : Nat.Prime 20000000000021 := by
   refine cert 20000000000021 2 [2, 2, 5, 73, 137, 99990001] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P99990001
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P99990001 | norm_num
 
 theorem P30000000000011 : Nat.Prime 30000000000011 := by
   refine cert 30000000000011 10 [2, 5, 67, 44776119403] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P44776119403
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P44776119403 | norm_num
 
 theorem P85053542462293 : Nat.Prime 85053542462293 := by
   refine cert 85053542462293 5 [2, 2, 3, 7087795205191] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P7087795205191
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P7087795205191 | norm_num
 
 theorem P145342678490237 : Nat.Prime 145342678490237 := by
   refine cert 145342678490237 2 [2, 2, 800281, 45403639] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · exact P800281
-  · exact P45403639
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P800281 | exact P45403639 | norm_num
 
 theorem P340214169849173 : Nat.Prime 340214169849173 := by
   refine cert 340214169849173 2 [2, 2, 85053542462293] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · exact P85053542462293
+  rcases hq with rfl|rfl|rfl <;> first | exact P85053542462293 | norm_num
 
 theorem P9999999900000001 : Nat.Prime 9999999900000001 := by
   refine cert 9999999900000001 7 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 11, 73, 101, 137] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P17000000000000009 : Nat.Prime 17000000000000009 := by
   refine cert 17000000000000009 3 [2, 2, 2, 199, 10678391959799] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P10678391959799
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P10678391959799 | norm_num
 
 theorem P20000000000000003 : Nat.Prime 20000000000000003 := by
   refine cert 20000000000000003 2 [2, 353, 449, 641, 1409, 69857] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P234552687831667897 : Nat.Prime 234552687831667897 := by
   refine cert 234552687831667897 5 [2, 2, 2, 3, 23, 31, 5381, 2547279793] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P2547279793
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P2547279793 | norm_num
 
 theorem P378880611391237201 : Nat.Prime 378880611391237201 := by
   refine cert 378880611391237201 17 [2, 2, 2, 2, 3, 5, 5, 7, 71, 193, 277, 1039, 11437] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
 
 theorem P1900000000000000009 : Nat.Prime 1900000000000000009 := by
   refine cert 1900000000000000009 7 [2, 2, 2, 3, 3, 11, 293, 1201, 6817384543] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P6817384543
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P6817384543 | norm_num
 
 theorem P30000000000000000041 : Nat.Prime 30000000000000000041 := by
   refine cert 30000000000000000041 3 [2, 2, 2, 5, 7, 2184859, 49038797077] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P2184859
-  · exact P49038797077
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P2184859 | exact P49038797077 | norm_num
 
 theorem P200000000000000000089 : Nat.Prime 200000000000000000089 := by
   refine cert 200000000000000000089 34 [2, 2, 2, 3, 3, 201450463, 13788887533] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P201450463
-  · exact P13788887533
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P201450463 | exact P13788887533 | norm_num
 
 theorem P23000000000000000000003 : Nat.Prime 23000000000000000000003 := by
   refine cert 23000000000000000000003 2 [2, 7, 67, 72073, 340214169849173] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P340214169849173
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P340214169849173 | norm_num
 
 theorem P2000000000000000000000003 : Nat.Prime 2000000000000000000000003 := by
   refine cert 2000000000000000000000003 2 [2, 17, 5882353, 9999999900000001] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · exact P5882353
-  · exact P9999999900000001
+  rcases hq with rfl|rfl|rfl|rfl <;> first | exact P5882353 | exact P9999999900000001 | norm_num
 
 theorem P20000000000000000000000000131 : Nat.Prime 20000000000000000000000000131 := by
   refine cert 20000000000000000000000000131 2 [2, 3, 5, 11, 11, 59, 642507497, 145342678490237] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P642507497
-  · exact P145342678490237
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P642507497 | exact P145342678490237 | norm_num
 
 theorem P29000000000000000000000000023 : Nat.Prime 29000000000000000000000000023 := by
   refine cert 29000000000000000000000000023 3 [2, 3, 7, 1822410991, 378880611391237201] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P1822410991
-  · exact P378880611391237201
+  rcases hq with rfl|rfl|rfl|rfl|rfl <;> first | exact P1822410991 | exact P378880611391237201 | norm_num
 
 theorem P3100000000000000000000000000291 : Nat.Prime 3100000000000000000000000000291 := by
   refine cert 3100000000000000000000000000291 3 [2, 3, 5, 43, 10245462533, 234552687831667897] (by decide +kernel) ?_ (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P10245462533
-  · exact P234552687831667897
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P10245462533 | exact P234552687831667897 | norm_num
 
 end OMA.A086558Cert
 
@@ -831,34 +453,4 @@ open OMA.A086558Cert in
 theorem OMA.solution : OMA.R_oeis_a086558_R1.H2 := by
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact P200003
-  · exact P7000003
-  · norm_num
-  · norm_num
-  · exact P200000033
-  · exact P11000000021
-  · exact P200003
-  · exact P1300000000021
-  · exact P2000000000003
-  · exact P30000000000011
-  · norm_num
-  · exact P17000000000000009
-  · exact P20000000000000003
-  · exact P1900000000000000009
-  · exact P2000000011
-  · exact P30000000000000000041
-  · exact P200000000000000000089
-  · exact P23000000000000000000003
-  · exact P43088699
-  · exact P1581138830087
-  · exact P2000000000000000000000003
-  · exact P646330423
-  · exact P20000000000021
-  · exact P29000000000000000000000000023
-  · exact P20000000000000000000000000131
-  · exact P3100000000000000000000000000291
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> first | exact P200003 | exact P7000003 | exact P200000033 | exact P11000000021 | exact P1300000000021 | exact P2000000000003 | exact P30000000000011 | exact P17000000000000009 | exact P20000000000000003 | exact P1900000000000000009 | exact P2000000011 | exact P30000000000000000041 | exact P200000000000000000089 | exact P23000000000000000000003 | exact P43088699 | exact P1581138830087 | exact P2000000000000000000000003 | exact P646330423 | exact P20000000000021 | exact P29000000000000000000000000023 | exact P20000000000000000000000000131 | exact P3100000000000000000000000000291 | norm_num

@@ -10,27 +10,13 @@ theorem places_append (b : Bool) (P r : List Bool) (s : ℕ) :
   | nil => simp [places]
   | cons c cs ih =>
     simp only [places, List.cons_append, List.length_cons]
-    split_ifs
-    · rw [ih]; simp [Nat.add_assoc, Nat.add_comm 1]
-    · rw [ih]; simp [Nat.add_assoc, Nat.add_comm 1]
+    split_ifs <;> rw [ih] <;> simp [Nat.add_assoc, Nat.add_comm 1]
 
-theorem h0 (r : List Bool) : ∃ r', step ([false, false] ++ r) = [true, false, false, false] ++ r' := by
-  rcases r with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> (try cases a) <;> (try cases b) <;> (try cases c) <;>
-    first | exact ⟨_, rfl⟩ | exact ⟨_, by simp [step]⟩
-
-theorem h1 (r : List Bool) : ∃ r', step ([true, false, false, false] ++ r) =
-    [false, true, true, false, false, false] ++ r' := by
-  rcases r with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> (try cases a) <;> (try cases b) <;> (try cases c) <;>
-    first | exact ⟨_, rfl⟩ | exact ⟨_, by simp [step]⟩
-
-theorem h2 (r : List Bool) : ∃ r', step ([false, true, true, false, false, false] ++ r) =
-    [false, true, false, true, true, false, false, false] ++ r' := by
-  rcases r with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> (try cases a) <;> (try cases b) <;> (try cases c) <;>
-    first | exact ⟨_, rfl⟩ | exact ⟨_, by simp [step]⟩
-
-theorem h3 (r : List Bool) : ∃ r', step ([false, true, false, true, true, false, false, false] ++ r) =
-    [false, false] ++ ([true, true, false, true, true, false, false, false] ++ r') := by
-  rcases r with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> (try cases a) <;> (try cases b) <;> (try cases c) <;>
+theorem h (r : List Bool) : (∃ r', step ([false, false] ++ r) = [true, false, false, false] ++ r') ∧
+    (∃ r', step ([true, false, false, false] ++ r) = [false, true, true, false, false, false] ++ r') ∧
+    (∃ r', step ([false, true, true, false, false, false] ++ r) = [false, true, false, true, true, false, false, false] ++ r') ∧
+    (∃ r', step ([false, true, false, true, true, false, false, false] ++ r) = [false, false] ++ ([true, true, false, true, true, false, false, false] ++ r')) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> rcases r with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> (try cases a) <;> (try cases b) <;> (try cases c) <;>
     first | exact ⟨_, rfl⟩ | exact ⟨_, by simp [step]⟩
 
 theorem stable (t : ℕ) : ∃ r, word (4 * t) = [false, false] ++ r := by
@@ -38,10 +24,10 @@ theorem stable (t : ℕ) : ∃ r, word (4 * t) = [false, false] ++ r := by
   | zero => exact ⟨[], rfl⟩
   | succ t ih =>
     obtain ⟨r, hr⟩ := ih
-    obtain ⟨r0, e0⟩ := h0 r
-    obtain ⟨r1, e1⟩ := h1 r0
-    obtain ⟨r2, e2⟩ := h2 r1
-    obtain ⟨r3, e3⟩ := h3 r2
+    obtain ⟨r0, e0⟩ := (h r).1
+    obtain ⟨r1, e1⟩ := (h r0).2.1
+    obtain ⟨r2, e2⟩ := (h r1).2.2.1
+    obtain ⟨r3, e3⟩ := (h r2).2.2.2
     refine ⟨[true, true, false, true, true, false, false, false] ++ r3, ?_⟩
     show step (step (step (step (word (4 * t))))) = _
     rw [hr, e0, e1, e2, e3]
