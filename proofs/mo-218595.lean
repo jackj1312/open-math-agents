@@ -14,7 +14,6 @@ lemma hderiv218 : deriv (fun x : ℝ => 2 - Real.exp (-x)) = fun x => Real.exp (
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_218595.main) := by
   intro h
-  have hpos : ∀ x : ℝ, 1 ≤ 2 - Real.exp (-x) ∨ True := fun _ => Or.inr trivial
   have hb : ∀ x : ℝ, 0 ≤ x → 1 ≤ 2 - Real.exp (-x) := by
     intro x hx
     have : Real.exp (-x) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
@@ -23,18 +22,12 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_218595.main) := by
   have hORV : OMA.S_mo_218595.IsORV (fun x : ℝ => 2 - Real.exp (-x)) := by
     refine ⟨⟨0, fun x hx => by linarith [hb x hx]⟩, ?_⟩
     intro c hc
-    constructor
+    constructor <;>
     · apply IsBigO.of_bound 2
       filter_upwards [eventually_ge_atTop 0] with x hx
       have h1 := hb x hx
       have h2 := hle2 (c * x)
-      have h3 := hb (c * x) (by positivity)
-      rw [Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg (by linarith)]
-      linarith
-    · apply IsBigO.of_bound 2
-      filter_upwards [eventually_ge_atTop 0] with x hx
-      have h1 := hb x hx
-      have h2 := hle2 x
+      have h2' := hle2 x
       have h3 := hb (c * x) (by positivity)
       rw [Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg (by linarith)]
       linarith

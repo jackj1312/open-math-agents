@@ -1,103 +1,20 @@
 import OMAReductions.R_oeis_a078611_R1
-
--- Step oeis-a078611.R1.H1: hypothesis H1 of reduction oeis-a078611.R1
--- Credit: @mkahugu
--- H1 := ∀ p : ℕ, p.Prime → 3 < p → p ≤ 500 → ∃ k : ℕ, 0 < k ∧ k < p ∧ (p - k).Prime ∧ (p + k).Prime
--- Proof: case split on p; non-primes are refuted by norm_num, each prime gets an explicit witness k.
+import Mathlib
 
 theorem OMA.solution : OMA.R_oeis_a078611_R1.H1 := by
   intro p hp h3 h500
-  interval_cases p <;> first | (norm_num at hp; done) | skip
-  · exact ⟨2, by norm_num⟩
-  · exact ⟨4, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨36, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨60, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨48, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨54, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
-  · exact ⟨36, by norm_num⟩
-  · exact ⟨36, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨36, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨6, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨36, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨30, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨84, by norm_num⟩
-  · exact ⟨18, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨24, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨54, by norm_num⟩
-  · exact ⟨12, by norm_num⟩
-  · exact ⟨42, by norm_num⟩
+  interval_cases p <;> first
+    | (refine absurd hp (?_) <;> norm_num <;> done)
+    | (refine ⟨12, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨6, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨30, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨18, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨24, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨42, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨36, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨54, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨2, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨4, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨60, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨48, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)
+    | (refine ⟨84, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> done)

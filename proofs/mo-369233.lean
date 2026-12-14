@@ -5,19 +5,13 @@ open OMA.S_mo_369233
 theorem OMA.solution : type_of% @OMA.S_mo_369233.main := by
   intro p q hp hq a b hab φ ψ hcont hder hsys
   have huIcc : Set.uIcc a b = Set.Icc a b := Set.uIcc_of_le hab.le
-  have hFc : ContinuousOn (fun t => (φ t)^(p-1) * (ψ t)^(q-1)) (Set.Icc a b) := by
-    intro t ht
-    have h1 := (hder t ht).1.continuousAt
-    have h2 := (hder t ht).2.1.continuousAt
-    exact ((h1.pow _).mul (h2.pow _)).continuousWithinAt
-  have hFi : IntervalIntegrable (fun t => (φ t)^(p-1) * (ψ t)^(q-1)) MeasureTheory.volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    rw [huIcc]
-    exact hFc
+  have hFc : ContinuousOn (fun t => (φ t)^(p-1) * (ψ t)^(q-1)) (Set.Icc a b) := fun t ht =>
+    (((hder t ht).1.continuousAt.pow _).mul ((hder t ht).2.1.continuousAt.pow _)).continuousWithinAt
+  have hFi : IntervalIntegrable (fun t => (φ t)^(p-1) * (ψ t)^(q-1)) MeasureTheory.volume a b :=
+    hFc.intervalIntegrable_of_Icc hab.le
   have hwc : Continuous (weight p q) := by
     unfold weight
-    exact (continuous_id.pow _).mul
-      ((continuous_const.sub (continuous_id.pow 2)).sqrt.pow _)
+    fun_prop
   have hpt : ∀ t ∈ Set.Icc a b,
       (weight p q ∘ deriv φ) t * deriv (deriv φ) t = (φ t)^(p-1) * (ψ t)^(q-1) := by
     intro t ht
@@ -32,15 +26,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_369233.main := by
       = ∫ u in deriv φ a..deriv φ b, weight p q u := by
     rw [← intervalIntegral.integral_comp_mul_deriv (f := deriv φ) (f' := deriv (deriv φ))
       (g := weight p q)]
-    · apply intervalIntegral.integral_congr
-      intro t ht
-      rw [huIcc] at ht
-      exact (hpt t ht).symm
-    · intro t ht
-      rw [huIcc] at ht
-      exact (hder t ht).2.2
-    · rw [huIcc]
-      exact hcont
+    · exact intervalIntegral.integral_congr fun t ht => (hpt t (huIcc ▸ ht)).symm
+    · exact fun t ht => (hder t (huIcc ▸ ht)).2.2
+    · rwa [huIcc]
     · exact hwc
   have hbound : ∀ u : ℝ, -1 ≤ u → u ≤ 1 → |weight p q u| ≤ 1 := by
     intro u hu1 hu2
@@ -49,8 +37,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_369233.main := by
     have h1 : |u| ≤ 1 := abs_le.mpr ⟨hu1, hu2⟩
     have h2 : |Real.sqrt (1 - u^2)| ≤ 1 := by
       rw [abs_of_nonneg (Real.sqrt_nonneg _)]
-      calc Real.sqrt (1 - u^2) ≤ Real.sqrt 1 := Real.sqrt_le_sqrt (by nlinarith)
-        _ = 1 := Real.sqrt_one
+      exact (Real.sqrt_le_sqrt (by nlinarith)).trans_eq Real.sqrt_one
     exact mul_le_one₀ (pow_le_one₀ (abs_nonneg _) h1) (pow_nonneg (abs_nonneg _) _)
       (pow_le_one₀ (abs_nonneg _) h2)
   have ha := (hsys a ⟨le_rfl, hab.le⟩).2.2.2
@@ -66,18 +53,17 @@ theorem OMA.solution : type_of% @OMA.S_mo_369233.main := by
       (b := deriv φ b) (C := 1) (f := weight p q) (by
         intro u hu
         rw [Real.norm_eq_abs]
-        rcases Set.mem_uIoc.mp hu with ⟨h1, h2⟩ | ⟨h1, h2⟩
-        · exact hbound u (by linarith) (by linarith)
-        · exact hbound u (by linarith) (by linarith))
+        rcases Set.mem_uIoc.mp hu with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
+          exact hbound u (by linarith) (by linarith))
     rw [Real.norm_eq_abs] at hn
     have hd : |deriv φ b - deriv φ a| ≤ 2 := abs_le.mpr ⟨by linarith, by linarith⟩
     linarith
-  refine ⟨key, by rw [key]; exact hab2, ?_⟩
+  refine ⟨key, by rwa [key], ?_⟩
   intro c hc hcF
   have hmono : (∫ t in a..b, c) ≤ ∫ t in a..b, (φ t)^(p-1) * (ψ t)^(q-1) :=
     intervalIntegral.integral_mono_on hab.le intervalIntegrable_const hFi hcF
   rw [intervalIntegral.integral_const, smul_eq_mul] at hmono
   have hle : (∫ t in a..b, (φ t)^(p-1) * (ψ t)^(q-1)) ≤ 2 :=
-    le_trans (le_abs_self _) (by rw [key]; exact hab2)
+    (le_abs_self _).trans (by rwa [key])
   rw [le_div_iff₀ hc]
   nlinarith

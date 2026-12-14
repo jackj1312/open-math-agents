@@ -1,7 +1,8 @@
 import OMAStatements.S_mo_201780
 import Mathlib
 
-open OMA.S_mo_201780 in
+open OMA.S_mo_201780
+
 theorem OMA.g_nonpos_iff (x : ℝ) : g x ≤ 0 ↔ x ≤ 0 := by
   unfold g
   constructor
@@ -13,7 +14,6 @@ theorem OMA.g_nonpos_iff (x : ℝ) : g x ≤ 0 ↔ x ≤ 0 := by
   · intro h
     exact mul_nonpos_of_nonpos_of_nonneg h (by nlinarith [sq_nonneg (x-4)])
 
-open OMA.S_mo_201780 in
 theorem OMA.pen_pos (x : ℝ) (hx : 0 < x) : 0 < penalized x := by
   unfold penalized
   have hg : 0 < g x := by
@@ -22,19 +22,16 @@ theorem OMA.pen_pos (x : ℝ) (hx : 0 < x) : 0 < penalized x := by
   unfold g
   nlinarith [sq_nonneg (x-4), mul_pos hx hx]
 
-open OMA.S_mo_201780 in
 theorem OMA.pen_of_nonpos (x : ℝ) (hx : x ≤ 0) : penalized x = -x := by
   unfold penalized
   rw [max_eq_left ((OMA.g_nonpos_iff x).mpr hx)]
   ring
 
-open OMA.S_mo_201780 in
 theorem OMA.pen_nonneg (x : ℝ) : 0 ≤ penalized x := by
   rcases le_or_gt x 0 with h | h
   · rw [OMA.pen_of_nonpos x h]; linarith
   · exact (OMA.pen_pos x h).le
 
-open OMA.S_mo_201780 in
 theorem OMA.solution : type_of% @OMA.S_mo_201780.main := by
   refine ⟨?_, ?_, ?_⟩
   · rintro x ⟨⟨hx1, hx2⟩, ε, hε, hloc⟩
@@ -62,8 +59,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_201780.main := by
       have h1 := hmin 0 hf0
       have hx0 := (OMA.g_nonpos_iff x).mp hx2
       simp only at h1
-      have hxe : x = 0 := by linarith
-      subst hxe
+      obtain rfl : x = 0 := by linarith
       refine ⟨by norm_num, fun y _ => ?_⟩
       rw [OMA.pen_of_nonpos 0 le_rfl]
       have := OMA.pen_nonneg y
@@ -77,24 +73,21 @@ theorem OMA.solution : type_of% @OMA.S_mo_201780.main := by
         have := OMA.pen_pos x h
         linarith
       rw [OMA.pen_of_nonpos x hx0] at h1
-      have hxe : x = 0 := by linarith
-      subst hxe
+      obtain rfl : x = 0 := by linarith
       refine ⟨hf0, fun y hy => ?_⟩
       have := (OMA.g_nonpos_iff y).mp hy.2
       simp only
       linarith
-  · refine ⟨3, by norm_num, ?_, 1, by norm_num, ?_⟩
+  · have h3 : penalized 3 = 18 := by
+      unfold penalized g; norm_num
+    refine ⟨3, by norm_num, ?_, 1, by norm_num, ?_⟩
     · rintro ⟨_, hmin⟩
       have h1 := hmin 0 (by norm_num)
       rw [OMA.pen_of_nonpos 0 le_rfl] at h1
-      have h3 : penalized 3 = 18 := by
-        unfold penalized g; norm_num
       linarith
     · intro y _ hne habs
       obtain ⟨ha, hb⟩ := abs_lt.mp habs
       have hy2 : 2 < y := by linarith
-      have h3 : penalized 3 = 18 := by
-        unfold penalized g; norm_num
       have hg : 0 < g y := by
         unfold g; exact mul_pos (by linarith) (by nlinarith [sq_nonneg (y-4)])
       have hpy : penalized y = -y + g y := by

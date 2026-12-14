@@ -27,14 +27,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_358978.main := by
       have h3 := hψ z
       have h4 := hψ w
       rw [dist_comm] at h4
-      have h5 : dist z w ≤ A * (dist (ψ z) (ψ w) + (B + 2 * C)) := by
-        have : B + 2 * C ≤ A * (B + 2 * C) := le_mul_of_one_le_left (by positivity) hA
-        nlinarith
+      have hB2 : B + 2 * C ≤ A * (B + 2 * C) := le_mul_of_one_le_left (by positivity) hA
+      have h5 : dist z w ≤ A * (dist (ψ z) (ψ w) + (B + 2 * C)) := by nlinarith
       have h6 := OMA.qi_aux_le hA h5
-      have : B + 2 * C ≤ A * (B + 2 * C) := le_mul_of_one_le_left (by positivity) hA
-      have h7 : 1 / A * dist z w ≤ dist (ψ z) (ψ w) + A * (B + 2 * C) := by
-        have h8 : 1 / A * dist z w ≤ dist (ψ z) (ψ w) + (B + 2 * C) := h6
-        linarith
       linarith
     · have h1 := (hd (ψ z) (ψ w)).1
       have h2 : dist (φ (ψ z)) (φ (ψ w)) ≤ dist (φ (ψ z)) z + dist z w + dist w (φ (ψ w)) :=
@@ -63,8 +58,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_358978.main := by
       have h3 : 1 / A' * (1 / A * dist x y - B) ≤ 1 / A' * dist (φ x) (φ y) :=
         mul_le_mul_of_nonneg_left h1 (by positivity)
       have h4 : 1 / A' * B ≤ A' * B := by
-        have : 1 / A' ≤ 1 := by rw [div_le_one hA0']; exact hA'
-        have : 1 ≤ A' := hA'
+        have : 1 / A' ≤ 1 := (div_le_one hA0').2 hA'
         nlinarith
       simp only [Function.comp]
       rw [e]; nlinarith

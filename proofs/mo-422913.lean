@@ -6,11 +6,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_422913.main := by
   constructor
   · intro hc
     have hx : ∀ i j, X j i = - X i j := fun i j => by
-      have h := congrFun (congrFun hX i) j
-      simpa [Matrix.transpose_apply] using h
+      simpa [Matrix.transpose_apply] using congrFun (congrFun hX i) j
     have hy : ∀ i j, Y j i = - Y i j := fun i j => by
-      have h := congrFun (congrFun hY i) j
-      simpa [Matrix.transpose_apply] using h
+      simpa [Matrix.transpose_apply] using congrFun (congrFun hY i) j
     have hX00 : X 0 0 = 0 := by linarith [hx 0 0]
     have hX11 : X 1 1 = 0 := by linarith [hx 1 1]
     have hX22 : X 2 2 = 0 := by linarith [hx 2 2]
@@ -41,10 +39,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_422913.main := by
     have fin : ∀ p q : ℝ, q ≠ 0 → Y 0 1 * q = p * X 0 1 → Y 0 2 * q = p * X 0 2 →
         Y 1 2 * q = p * X 1 2 → ∃ c : ℝ, Y = c • X := by
       intro p q hq h1 h2 h3
-      refine ⟨p / q, reduce _ ?_ ?_ ?_⟩
-      · rw [div_mul_eq_mul_div, eq_div_iff hq]; exact h1
-      · rw [div_mul_eq_mul_div, eq_div_iff hq]; exact h2
-      · rw [div_mul_eq_mul_div, eq_div_iff hq]; exact h3
+      refine ⟨p / q, reduce _ ?_ ?_ ?_⟩ <;> rw [div_mul_eq_mul_div, eq_div_iff hq] <;> assumption
     by_cases ha : X 0 1 = 0
     · by_cases hb : X 0 2 = 0
       · by_cases hc' : X 1 2 = 0

@@ -33,21 +33,15 @@ private theorem ind (m : ℕ) : IndependentRows (V m) := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← h0, ← h1, ← h2]
         ring
   have hterm (k : Fin m) : b k * (t k - x)^2 = 0 := by
-    have hh := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => mul_nonneg (w j).coe_nonneg (sq_nonneg _))).1 hz
-    exact hh k (Finset.mem_univ k)
+    exact (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => mul_nonneg (w j).coe_nonneg (sq_nonneg _))).1 hz
+      k (Finset.mem_univ k)
   have hb (k : Fin m) : b k = 0 := by
     by_cases hk : k = i
     · subst k; simp [b,hwi]
-    · rcases mul_eq_zero.mp (hterm k) with h|h
-      · exact h
-      · have heq : t k - x = 0 := by
-          have hh : (t k-x)*(t k-x)=0 := by simpa only [pow_two] using h
-          exact (mul_eq_zero.mp hh).elim id id
-        have heq' : (k.val : ℝ) = i.val := sub_eq_zero.mp heq
-        exact (hk (Fin.ext (by exact_mod_cast heq'))).elim
+    · refine (mul_eq_zero.mp (hterm k)).resolve_right fun h => hk (Fin.ext ?_)
+      exact_mod_cast (sub_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp h) : (k.val : ℝ) = i.val)
   have hA : A = 0 := by simpa [hb] using h0
   exact ha (NNReal.coe_eq_zero.mp hA)
 
 theorem OMA.solution : type_of% @OMA.S_mo_158121.main := by
-  intro m
-  exact ⟨V m,ind m,V m,1,(Matrix.mul_one _).symm⟩
+  exact fun m => ⟨V m,ind m,V m,1,(Matrix.mul_one _).symm⟩

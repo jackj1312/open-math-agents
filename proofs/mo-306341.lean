@@ -9,15 +9,13 @@ theorem OMA.solution : type_of% @OMA.S_mo_306341.main := by
       Y ^ r + r * Y ^ (r - 1) * (X - Y) ≤ X ^ r := by
     intro X Y r hX hY hr
     have hb := one_add_mul_self_le_rpow_one_add (s := X / Y - 1)
-      (by have : 0 ≤ X / Y := div_nonneg hX hY.le; linarith) hr
+      (by linarith [div_nonneg hX hY.le]) hr
     rw [show 1 + (X / Y - 1) = X / Y by ring, Real.div_rpow hX hY.le] at hb
     have hYr : 0 < Y ^ r := Real.rpow_pos_of_pos hY r
     rw [le_div_iff₀ hYr] at hb
-    have h1 : Y ^ (r - 1) = Y ^ r / Y := Real.rpow_sub_one hY.ne' r
-    rw [h1]
-    have e : Y ^ r + r * (Y ^ r / Y) * (X - Y) = (1 + r * (X / Y - 1)) * Y ^ r := by
-      field_simp
-    rw [e]; exact hb
+    rw [Real.rpow_sub_one hY.ne' r,
+      show Y ^ r + r * (Y ^ r / Y) * (X - Y) = (1 + r * (X / Y - 1)) * Y ^ r by field_simp]
+    exact hb
   -- key two-term inequality
   have core : ∀ p q x y : ℝ, 1 ≤ q → q ≤ p → 0 ≤ x → 0 ≤ y →
       ((1 ≤ y ∧ y ≤ x) ∨ (x ≤ y ∧ y ≤ 1)) →
@@ -40,27 +38,23 @@ theorem OMA.solution : type_of% @OMA.S_mo_306341.main := by
       have hYX : Y ≤ X := Real.rpow_le_rpow hy hyx hq0.le
       have hT := tangent X Y r hX (by linarith) hr1
       have hYr1 : 1 ≤ Y ^ (r - 1) := Real.one_le_rpow hY1 (by linarith)
-      have : r * (X - Y) ≤ r * Y ^ (r - 1) * (X - Y) := by
-        have h0 : 0 ≤ (Y ^ (r - 1) - 1) * (X - Y) := mul_nonneg (by linarith) (by linarith)
-        nlinarith
-      linarith
+      have h0 : 0 ≤ (Y ^ (r - 1) - 1) * (X - Y) := mul_nonneg (by linarith) (by linarith)
+      nlinarith
     · rcases hy.lt_or_eq with hy0 | hy0
       · have hYpos : 0 < Y := Real.rpow_pos_of_pos hy0 q
         have hY1 : Y ≤ 1 := Real.rpow_le_one hy hy1 hq0.le
         have hXY : X ≤ Y := Real.rpow_le_rpow hx hxy hq0.le
         have hT := tangent X Y r hX hYpos hr1
         have hYr1 : Y ^ (r - 1) ≤ 1 := Real.rpow_le_one hYpos.le hY1 (by linarith)
-        have : r * (X - Y) ≤ r * Y ^ (r - 1) * (X - Y) := by
-          have h0 : 0 ≤ (1 - Y ^ (r - 1)) * (Y - X) := mul_nonneg (by linarith) (by linarith)
-          nlinarith
-        linarith
+        have h0 : 0 ≤ (1 - Y ^ (r - 1)) * (Y - X) := mul_nonneg (by linarith) (by linarith)
+        nlinarith
       · have hx0 : x = 0 := by linarith
         have hX0 : X = 0 := by rw [hXd, hx0, Real.zero_rpow hq0.ne']
         have hY0 : Y = 0 := by rw [hYd, ← hy0, Real.zero_rpow hq0.ne']
         rw [hX0, hY0, Real.zero_rpow (by linarith)]
         simp
-  have ha0 : ∀ i, 0 ≤ a i := by
-    intro i; rcases ha with ⟨_, h⟩ | ⟨_, h⟩
+  have ha0 (i) : 0 ≤ a i := by
+    rcases ha with ⟨_, h⟩ | ⟨_, h⟩
     · linarith [h i]
     · exact (h i).1
   let f : Fin n → Fin n → ℝ := fun i j => α j * a i ^ α i - α i * a i ^ α j
@@ -71,8 +65,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_306341.main := by
       · exact Or.inl ⟨h j, hm hij⟩
       · exact Or.inr ⟨hm hij, (h j).2⟩)
     simp only [f]; linarith
-  have hpair : ∀ i j, 0 ≤ f i j + f j i := by
-    intro i j
+  have hpair (i j) : 0 ≤ f i j + f j i := by
     rcases le_total i j with h | h
     · exact hle i j h
     · rw [add_comm]; exact hle j i h

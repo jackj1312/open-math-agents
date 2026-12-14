@@ -39,23 +39,16 @@ theorem OMA.solution : type_of% @OMA.S_mo_265797.main := by
       rw [Units.val_pow_eq_pow_val, Units.val_one]
       exact hs
     refine ⟨⟨⟨⟨e, he⟩, ⟨0, by simp⟩, ?_⟩⟩, ⟨⟨⟨u, hu⟩, ⟨1, by simp⟩, ?_⟩⟩, ?_⟩
-    · intro h
-      exact hn (congrArg Subtype.val h)
+    · exact fun h => hn (congrArg Subtype.val h)
     · intro h
       have hh : 1 + e = 1 := congrArg (fun a : Mu (DualNumber k) => (a.val : DualNumber k)) h
       exact hn (add_left_cancel (hh.trans (add_zero 1).symm))
     · let f (b : Bool) : ConstantTwo k := if b then ⟨1, by simp⟩ else ⟨0, by simp⟩
       have hi : Function.Injective f := by
         intro a b h
-        cases a <;> cases b
-        · rfl
-        · have hh : (0 : k) = 1 := by
-            simpa [f] using congrArg (fun z : ConstantTwo k => z.val) h
-          exact False.elim (zero_ne_one hh)
-        · have hh : (1 : k) = 0 := by
-            simpa [f] using congrArg (fun z : ConstantTwo k => z.val) h
-          exact False.elim (one_ne_zero hh)
-        · rfl
+        cases a <;> cases b <;> first
+          | rfl
+          | (exfalso; simpa [f] using congrArg (fun z : ConstantTwo k => z.val) h)
       have hsur : Function.Surjective f := by
         intro x
         have hx : x.val * (x.val - 1) = 0 := by

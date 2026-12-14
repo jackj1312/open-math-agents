@@ -1,19 +1,10 @@
 import OMAStatements.S_mo_383109
 import Mathlib
 
-open scoped BigOperators
-
-namespace OMA.MO383109
-
-open OMA.S_mo_383109
-
-end OMA.MO383109
-
-open OMA.S_mo_383109 OMA.MO383109 in
+open OMA.S_mo_383109 in
 theorem OMA.solution : type_of% @OMA.S_mo_383109.main := by
   constructor
-  · intro n f p x hp hx hnorm
-    exact add_lt_add_of_le_of_lt (hp.2 x hx) hnorm
+  · exact fun n f p x hp hx hnorm => add_lt_add_of_le_of_lt (hp.2 x hx) hnorm
   · intro i
     have hrev : i.rev ≠ i := by fin_cases i <;> decide
     have hcoord (j : Fin 2) : j = i ∨ j = i.rev := by
@@ -24,10 +15,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_383109.main := by
     have henergy (x : Fin 2 → ℝ) :
         penalty x = (x i)^2 + (x i.rev)^2 := by
       fin_cases i <;> norm_num [penalty, Fin.sum_univ_two, Fin.rev] <;> ring
-    have hzero : (0 : Fin 2 → ℝ) ∈ cube 2 := by
-      exact ⟨le_rfl, zero_le_one⟩
-    have hone : (1 : Fin 2 → ℝ) ∈ cube 2 := by
-      exact ⟨zero_le_one, le_rfl⟩
+    have hzero : (0 : Fin 2 → ℝ) ∈ cube 2 := ⟨le_rfl, zero_le_one⟩
+    have hone : (1 : Fin 2 → ℝ) ∈ cube 2 := ⟨zero_le_one, le_rfl⟩
     have hmin : exampleCost i 1 = -2 := by norm_num [exampleCost]
     have hprod (x : Fin 2 → ℝ) (hx : x ∈ cube 2) : x i * x i.rev ≤ x i := by
       simpa using mul_le_mul_of_nonneg_left (hx.2 i.rev) (hx.1 i)
@@ -70,9 +59,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_383109.main := by
           rw [hx₁, one_mul] at hh
           linarith
         funext j
-        rcases hcoord j with rfl | rfl
-        · simpa using hx₁
-        · simpa using hx₂
+        rcases hcoord j with rfl | rfl <;> simp [hx₁, hx₂]
       · rintro rfl
         exact ⟨hone, fun y hy => hmin.symm ▸ hbound y hy⟩
     · intro x
@@ -93,11 +80,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_383109.main := by
         rcases hcoord j with rfl | rfl
         · exact hx₁.trans hz₁.symm
         · exact hx₂.trans hz₂.symm
-      · intro hx
-        change x = z at hx
-        subst x
-        refine ⟨hz, ?_⟩
-        intro y _
+      · rintro (rfl : x = z)
+        refine ⟨hz, fun y _ => ?_⟩
         rw [hzmin]
         have he := hshape y
         nlinarith [sq_nonneg ((y i - 2 / 3) - (y i.rev - 1 / 3)),

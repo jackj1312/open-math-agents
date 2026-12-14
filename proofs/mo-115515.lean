@@ -14,9 +14,8 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_115515.main) := by
     simp only [hw_def]
     field_simp
     ring
-  set z : Fin 2 → ℂ := ![1, w] with hz_def
-  have hzn : ∀ j, ‖z j‖ = 1 := by
-    intro j; fin_cases j <;> simp [z, hw]
+  set z : Fin 2 → ℂ := ![1, w]
+  have hzn : ∀ j, ‖z j‖ = 1 := fun j => by fin_cases j <;> simp [z, hw]
   have key := hz z hzn
   -- the determinant
   set d : ℝ := 4 * s ^ 2 / (1 + s ^ 2) with hd_def
@@ -46,8 +45,7 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_115515.main) := by
     have h2 := congrArg Complex.re this
     simp at h2
     linarith
-  have hspec : spectrum ℝ (A 2 z) = Set.range hA.eigenvalues :=
-    hA.spectrum_real_eq_range_eigenvalues
+  have hspec := hA.spectrum_real_eq_range_eigenvalues
   have hbdd : BddBelow (Set.range hA.eigenvalues) := (Set.finite_range _).bddBelow
   have hl0 : lam1 2 z ≤ hA.eigenvalues 0 := by
     rw [lam1, hspec]; exact csInf_le hbdd ⟨0, rfl⟩
@@ -55,18 +53,12 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_115515.main) := by
     rw [lam1, hspec]; exact csInf_le hbdd ⟨1, rfl⟩
   have hd0 : 0 < d := by positivity
   have hlam : lam1 2 z ≤ d / 2 := by
-    set a := hA.eigenvalues 0
-    set b := hA.eigenvalues 1
-    rcases le_or_gt b 0 with hb | hb
+    rcases le_or_gt (hA.eigenvalues 1) 0 with hb | hb
     · linarith
-    rcases le_or_gt a 0 with ha | ha
+    rcases le_or_gt (hA.eigenvalues 0) 0 with ha | ha
     · linarith
-    rcases le_total 2 a with ha2 | ha2
-    · nlinarith
-    · nlinarith
-  rw [hdet, Complex.ofReal_re] at key
-  have hexp : (1 : ℝ) / ((2 : ℕ) : ℝ) + 1 / 4 = 3 / 4 := by norm_num
-  rw [hexp] at key
+    rcases le_total 2 (hA.eigenvalues 0) with ha2 | ha2 <;> nlinarith
+  rw [hdet, Complex.ofReal_re, show (1 : ℝ) / ((2 : ℕ) : ℝ) + 1 / 4 = 3 / 4 by norm_num] at key
   have hdsmall : d < (2 * C) ^ 4 := by
     have : d ≤ 4 * s ^ 2 := by
       rw [hd_def, div_le_iff₀ h1s]; nlinarith [sq_nonneg s]
@@ -81,9 +73,6 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_115515.main) := by
   have hsplit : d = d ^ ((1 : ℝ) / 4) * d ^ ((3 : ℝ) / 4) := by
     rw [← Real.rpow_add hd0]; norm_num
   have hpos : 0 < d ^ ((3 : ℝ) / 4) := Real.rpow_pos_of_pos hd0 _
-  have : d / 2 < C * d ^ ((3 : ℝ) / 4) := by
-    have h5 : d ^ ((1 : ℝ) / 4) * d ^ ((3 : ℝ) / 4) < (2 * C) * d ^ ((3 : ℝ) / 4) :=
-      mul_lt_mul_of_pos_right hq hpos
-    rw [← hsplit] at h5
-    linarith
+  have h5 := mul_lt_mul_of_pos_right hq hpos
+  rw [← hsplit] at h5
   linarith
