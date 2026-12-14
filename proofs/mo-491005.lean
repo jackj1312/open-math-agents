@@ -5,7 +5,7 @@ open Matrix in
 open scoped Matrix.Norms.Operator in
 theorem OMA.solution : type_of% @OMA.S_mo_491005.main := by
   intro n A B a b c d h δ hh hδ X L hcond
-  set α : ℝ := 1 + c * d with hαdef
+  set α : ℝ := 1 + c * d
   set N : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := (a * d / h ^ 2) • (X ^ 2) + (b * d / h) • X with hN
   have hL : L = α • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) - N := by
     simp only [L, hN]
@@ -26,17 +26,14 @@ theorem OMA.solution : type_of% @OMA.S_mo_491005.main := by
     linarith
   have hL2 : L = α • (1 - t) := by
     rw [hL, ht, smul_sub, smul_smul, mul_inv_cancel₀ hα0, one_smul]
-  set S := ∑' k : ℕ, t ^ k with hS
+  set S := ∑' k : ℕ, t ^ k
   have hS1 : (1 - t) * S = 1 := mul_neg_geom_series t ht1
   have hLM : L * (α⁻¹ • S) = 1 := by
     rw [hL2, smul_mul_smul_comm, mul_inv_cancel₀ hα0, one_smul, hS1]
-  have hinv : L⁻¹ = α⁻¹ • S := Matrix.inv_eq_right_inv hLM
-  refine ⟨?_, ?_⟩
-  · exact (Matrix.isUnit_iff_isUnit_det L).2 (Matrix.isUnit_det_of_right_inverse hLM)
-  · rw [hinv, norm_smul, Real.norm_eq_abs, abs_inv]
+  refine ⟨(Matrix.isUnit_iff_isUnit_det L).2 (Matrix.isUnit_det_of_right_inverse hLM), ?_⟩
+  · rw [Matrix.inv_eq_right_inv hLM, norm_smul, Real.norm_eq_abs, abs_inv]
     have hSle := tsum_geometric_le_of_norm_lt_one t ht1
     rw [norm_one, sub_self, zero_add] at hSle
-    have hpos1 : 0 < 1 - ‖t‖ := by linarith
     calc |α|⁻¹ * ‖S‖ ≤ |α|⁻¹ * (1 - ‖t‖)⁻¹ := by gcongr; exact hSle
       _ = 1 / (|α| - ‖N‖) := by
         rw [htn]
