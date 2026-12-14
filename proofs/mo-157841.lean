@@ -43,11 +43,6 @@ def singletonMap (X : Type u) [TopologicalSpace X] : C(X, NonemptyCompacts X) :=
 def vietorisMap (f : C(X, Y)) : C(NonemptyCompacts X, NonemptyCompacts Y) :=
   ⟨NonemptyCompacts.map f f.continuous, f.continuous.nonemptyCompacts_map⟩
 
-/-- On metric spaces the same Vietoris hyperspace carries the original Hausdorff distance. -/
-theorem vietoris_dist_eq {M : Type u} [MetricSpace M] (K L : NonemptyCompacts M) :
-    dist K L = Metric.hausdorffDist (K : Set M) (L : Set M) :=
-  Metric.NonemptyCompacts.dist_eq
-
 @[simp]
 theorem vietorisMap_id (X : Type u) [TopologicalSpace X] :
     vietorisMap (ContinuousMap.id X) = ContinuousMap.id (NonemptyCompacts X) :=
@@ -78,16 +73,6 @@ theorem surjective_singletonPullback (X : Type u)
   change ∃ g : C(NonemptyCompacts X, ℂ), g.comp (singletonMap X) = f
   exact f.exists_extension (NonemptyCompacts.isClosedEmbedding_singleton (α := X))
 
-theorem singletonPullback_natural (f : C(X, Y)) :
-    (singletonPullback X).comp ((vietorisMap f).compStarAlgHom' ℂ ℂ) =
-      (f.compStarAlgHom' ℂ ℂ).comp (singletonPullback Y) := by
-  apply StarAlgHom.ext
-  intro g
-  apply ContinuousMap.ext
-  intro x
-  change g (vietorisMap f (singletonMap X x)) = g (singletonMap Y (f x))
-  rw [vietorisMap_singleton]
-
 /-- Direct images lift homeomorphisms to homeomorphisms of Vietoris spaces. -/
 def vietorisHomeo (e : X ≃ₜ Y) : NonemptyCompacts X ≃ₜ NonemptyCompacts Y where
   toFun := vietorisMap (e : C(X, Y))
@@ -102,16 +87,6 @@ def vietorisHomeo (e : X ≃ₜ Y) : NonemptyCompacts X ≃ₜ NonemptyCompacts 
       ContinuousMap.id_apply]
   continuous_toFun := (vietorisMap (e : C(X, Y))).continuous
   continuous_invFun := (vietorisMap (e.symm : C(Y, X))).continuous
-
-open WeakDual.CharacterSpace in
-/-- Taking direct images respects the natural identification of a compact space
-with the character space of its algebra of continuous functions. -/
-theorem homeoEvalVietoris_natural [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y]
-    (f : C(X, Y)) :
-    (vietorisMap (homeoEval Y ℂ : C(_, _))).comp (vietorisMap f) =
-      (vietorisMap (compContinuousMap (f.compStarAlgHom' ℂ ℂ))).comp
-        (vietorisMap (homeoEval X ℂ : C(_, _))) := by
-  simp only [← vietorisMap_comp, homeoEval_naturality (𝕜 := ℂ) f]
 
 /-- Pullback identifies the spectrum-based hyperspace algebra with the original
 hyperspace algebra of the given compact Hausdorff space. -/
@@ -273,36 +248,6 @@ private def originalComparison (X : Type u) [TopologicalSpace X] [CompactSpace X
     change (a : C(X, ℂ)) * b = b * a
     exact mul_comm a b)).trans
     (homeoEvalVietorisStarAlgEquiv X)
-
-theorem originalComparison_natural {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [CompactSpace Y] [T2Space X] [T2Space Y]
-    [SecondCountableTopology X] [SecondCountableTopology Y]
-    (f : C(X, Y)) (x : extendObject (continuousFunctions Y)) :
-    originalComparison X
-      (extendMap (A := continuousFunctions Y) (B := continuousFunctions X)
-        (f.compStarAlgHom' ℂ ℂ) x) =
-      (originalComparison Y x).comp (vietorisMap f) := by
-  apply ContinuousMap.ext
-  intro K
-  change (hyperspaceMap
-      (A := continuousFunctions Y) (B := continuousFunctions X) (f.compStarAlgHom' ℂ ℂ)
-      x.val.2) (vietorisMap (CharacterSpace.homeoEval X ℂ : C(X, characterSpace ℂ C(X, ℂ))) K) =
-    x.val.2 (vietorisMap (CharacterSpace.homeoEval Y ℂ : C(Y, characterSpace ℂ C(Y, ℂ))) (vietorisMap f K))
-  rw [hyperspaceMap_apply]
-  exact congrArg x.val.2
-    (congrArg (fun g : C(NonemptyCompacts X,
-      NonemptyCompacts (characterSpace ℂ C(Y, ℂ))) => g K)
-      (homeoEvalVietoris_natural f)).symm
-
-/-- The extension preserves the presence of noncommuting elements because
-its first projection is surjective. -/
-theorem extension_noncommutative (A : SepCStar) (hA : ∃ a b : A, a * b ≠ b * a) :
-    ∃ a b : extendObject A, a * b ≠ b * a := by
-  obtain ⟨a, b, hn⟩ := hA
-  obtain ⟨x, hx⟩ := originalProjection_surjective A a
-  obtain ⟨y, hy⟩ := originalProjection_surjective A b
-  refine ⟨x, y, fun he => hn ?_⟩
-  simpa only [map_mul, hx, hy] using congrArg (originalProjection A) he
 
 theorem completed : type_of% @OMA.S_mo_157841.main := by
   refine ⟨extensionFunctor, naturalProjection, commutativeComparison,

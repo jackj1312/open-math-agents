@@ -7,8 +7,8 @@ open Filter Finset
 lemma rr_bd (m i : ℕ) (h : i < m) : 0 ≤ reverseRatio m i ∧ reverseRatio m i ≤ 1 := by
   unfold reverseRatio
   have h1 : (i:ℝ) + 1 ≤ m := by exact_mod_cast h
-  have hB : (0:ℝ) < 2 * m - 1 - i := by have : (0:ℝ) ≤ i := Nat.cast_nonneg i; linarith
   have hi : (0:ℝ) ≤ i := Nat.cast_nonneg i
+  have hB : (0:ℝ) < 2 * m - 1 - i := by linarith
   have a1 : ((m:ℝ) - i) / (2 * m - 1 - i) ≤ 1 := by
     rw [div_le_one hB]; linarith
   have a0 : 0 ≤ ((m:ℝ) - i) / (2 * m - 1 - i) := div_nonneg (by linarith) hB.le
@@ -29,18 +29,12 @@ lemma gs_bd (m : ℕ) (hm : 1 ≤ m) : gaussSeries m 4 ≤ 2/3 * 16 ^ m := by
     have hp : (∏ i ∈ range j, reverseRatio m i) ≤ 1 :=
       Finset.prod_le_one (fun i _ => (rr_bd m i (by simp at *; omega)).1)
         (fun i hi => (rr_bd m i (by simp at *; omega)).2)
-    have hp0 : 0 ≤ (∏ i ∈ range j, reverseRatio m i) :=
-      Finset.prod_nonneg (fun i hi => (rr_bd m i (by simp at *; omega)).1)
     have e : (16:ℝ) ^ m / 2 * (1/4) ^ j = (4:ℝ) ^ m / 2 * 1 * 4 ^ (m - j) := by
-      have : (4:ℝ)^m = 4^(m-j) * 4^j := by rw [← pow_add]; congr 1; omega
-      have h16 : (16:ℝ)^m = 4^m * 4^m := by rw [← mul_pow]; norm_num
-      rw [h16, one_div, inv_pow]
-      conv_lhs => rw [this]
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hj'
+      rw [Nat.add_sub_cancel_left, show (16:ℝ) = 4 * 4 by norm_num, mul_pow, pow_add, one_div,
+        inv_pow]
       field_simp
-      exact this.symm
     rw [e]
-    have : (0:ℝ) ≤ 4 ^ m / 2 := by positivity
-    have : (0:ℝ) ≤ 4 ^ (m-j) := by positivity
     gcongr
   refine (Finset.sum_le_sum hterm).trans ?_
   rw [← Finset.mul_sum]

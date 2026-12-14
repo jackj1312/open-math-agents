@@ -25,8 +25,7 @@ private lemma real_main (a b c S : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
   have hsq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hpos : 0 < a + b + c := by positivity
   have h81 : 81 ≤ T ^ 2 * (a + b + c) ^ 2 := by
-    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 9) hk 2
-    nlinarith [this]
+    nlinarith [hk]
   constructor
   · by_contra hlt
     push Not at hlt
@@ -37,8 +36,7 @@ private lemma real_main (a b c S : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     have := mul_lt_mul_of_pos_right hT2 hp2
     nlinarith
   · intro heq
-    have hT2 : T ^ 2 = 3 := by rw [heq, hsq]
-    rw [hT2] at h81
+    rw [heq, hsq] at h81
     linarith
 
 theorem OMA.solution : type_of% @OMA.S_mo_497414.main := by
@@ -56,17 +54,13 @@ theorem OMA.solution : type_of% @OMA.S_mo_497414.main := by
     rw [norm_add_sq_real, norm_add_sq_real, inner_add_left, h1, h2, h3]; ring
   have hS : ‖p₁ - p₂‖ ^ 2 + ‖p₁ - p₃‖ ^ 2 + ‖p₂ - p₃‖ ^ 2 = 9 - ‖p₁ + p₂ + p₃‖ ^ 2 := by
     rw [ea, eb, ec, es]; ring
-  have hS9 : 9 - ‖p₁ + p₂ + p₃‖ ^ 2 ≤ 9 := by
-    have := sq_nonneg ‖p₁ + p₂ + p₃‖; linarith
+  have hS9 : 9 - ‖p₁ + p₂ + p₃‖ ^ 2 ≤ 9 := sub_le_self _ (sq_nonneg _)
   obtain ⟨hle, heq⟩ := real_main _ _ _ _ ha hb hc hS hS9
   refine ⟨hle, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · have := heq h
-    have h0 : ‖p₁ + p₂ + p₃‖ ^ 2 = 0 := by linarith
-    have : ‖p₁ + p₂ + p₃‖ = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0
-    exact norm_eq_zero.mp this
+  · exact norm_eq_zero.mp (sq_eq_zero_iff.mp (by linarith [heq h]))
   · -- each pairwise distance is √3
     have hx : ‖p₁ + p₂‖ = 1 := by
-      rw [show p₁ + p₂ = -p₃ by rw [← sub_eq_zero, sub_neg_eq_add, h], norm_neg, h3]
+      rw [eq_neg_of_add_eq_zero_left h, norm_neg, h3]
     have hy : ‖p₁ + p₃‖ = 1 := by
       rw [show p₁ + p₃ = -p₂ by rw [← sub_eq_zero, sub_neg_eq_add, ← h]; abel, norm_neg, h2]
     have hz : ‖p₂ + p₃‖ = 1 := by
