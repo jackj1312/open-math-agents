@@ -12,28 +12,14 @@ theorem OMA.solution : type_of% @OMA.S_mo_374265.main := by
     ext z
     change (z.re = 0 ∧ (1 + z ^ 2).re > 0) ↔
       (z.re = 0 ∧ |z.im| < 1)
+    refine and_congr_right fun hre => ?_
+    have hc : (1 + z ^ 2).re = 1 - z.im ^ 2 := by simp [pow_two, hre, sub_eq_add_neg]
+    rw [hc, abs_lt]
     constructor
-    · rintro ⟨hre, hpos⟩
-      refine ⟨hre, ?_⟩
-      have hcalc : (1 + z ^ 2).re = 1 - z.im ^ 2 := by
-        simp [pow_two, hre, sub_eq_add_neg]
-      rw [hcalc] at hpos
-      rw [abs_lt]
-      constructor
-      · nlinarith [sq_nonneg (z.im + 1)]
-      · nlinarith [sq_nonneg (z.im - 1)]
-    · rintro ⟨hre, habs⟩
-      refine ⟨hre, ?_⟩
-      have hcalc : (1 + z ^ 2).re = 1 - z.im ^ 2 := by
-        simp [pow_two, hre, sub_eq_add_neg]
-      rw [hcalc]
-      have hy : -1 < z.im ∧ z.im < 1 := abs_lt.mp habs
-      have hprod : 0 < (1 - z.im) * (1 + z.im) := by
-        exact mul_pos (sub_pos.mpr hy.2) (by linarith [hy.1])
-      nlinarith
+    · intro h; constructor <;> nlinarith [sq_nonneg (z.im + 1), sq_nonneg (z.im - 1)]
+    · rintro ⟨h1, h2⟩; nlinarith [mul_pos (sub_pos.2 h2) (sub_pos.2 h1)]
   let e : ℝ → ℂ := fun y => (y : ℂ) * I
-  have he : Continuous e := by
-    exact Complex.continuous_ofReal.mul continuous_const
+  have he : Continuous e := Complex.continuous_ofReal.mul continuous_const
   have himage_open : e '' Ioo (-1 : ℝ) 1 = S := by
     ext z
     constructor
@@ -49,12 +35,10 @@ theorem OMA.solution : type_of% @OMA.S_mo_374265.main := by
       · apply Complex.ext
         · simp [e, hz.1]
         · simp [e]
-  have hTclosed : IsClosed {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} := by
-    apply IsClosed.inter
-    · exact isClosed_eq continuous_re continuous_const
-    · exact isClosed_le (continuous_abs.comp continuous_im) continuous_const
-  have hST : S ⊆ {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} := by
-    intro z hz
+  have hTclosed : IsClosed {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} :=
+    (isClosed_eq continuous_re continuous_const).inter
+      (isClosed_le (continuous_abs.comp continuous_im) continuous_const)
+  have hST : S ⊆ {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} := fun z hz => by
     rw [hS] at hz
     exact ⟨hz.1, hz.2.le⟩
   have himage_closed :
@@ -72,41 +56,25 @@ theorem OMA.solution : type_of% @OMA.S_mo_374265.main := by
         · simp [e, hz.1]
         · simp [e]
   have hclosure : closure S = {z : ℂ | z.re = 0 ∧ |z.im| ≤ 1} := by
-    apply Subset.antisymm
-    · exact closure_minimal hST hTclosed
-    · intro z hz
-      have hyI : z.im ∈ Icc (-1 : ℝ) 1 := by
-        simpa [abs_le] using hz.2
-      have hy_cl : z.im ∈ closure (Ioo (-1 : ℝ) 1) := by
-        rw [closure_Ioo (by norm_num : (-1 : ℝ) ≠ 1)]
-        exact hyI
-      have hm : e z.im ∈ closure (e '' Ioo (-1 : ℝ) 1) :=
-        image_closure_subset_closure_image he ⟨z.im, hy_cl, rfl⟩
+    refine (closure_minimal hST hTclosed).antisymm fun z hz => ?_
+    · have hm : e z.im ∈ closure (e '' Ioo (-1 : ℝ) 1) :=
+        image_closure_subset_closure_image he ⟨z.im, by
+          rw [closure_Ioo (by norm_num : (-1 : ℝ) ≠ 1)]
+          simpa [abs_le] using hz.2, rfl⟩
       rw [himage_open] at hm
       have heq : e z.im = z := by
         apply Complex.ext
         · simp [e, hz.1]
         · simp [e]
       rwa [heq] at hm
-  have hcompact : IsCompact (closure S) := by
-    rw [hclosure, ← himage_closed]
-    exact isCompact_Icc.image he
-  have hzeroS : (0 : ℂ) ∈ S := by
-    rw [hS]
-    norm_num
   have huzero : u 0 = 0 := by
     norm_num [u, F]
   have hmax : ∀ z ∈ closure S, u z ≤ u 0 := by
     intro z hz
     rw [hclosure] at hz
-    have huz : u z = -z.im ^ 2 := by
-      simp [u, F, pow_two, hz.1]
-    rw [huz, huzero]
-    exact neg_nonpos.mpr (sq_nonneg z.im)
-  have hnonconst : ∃ z ∈ S, u z ≠ u 0 := by
-    refine ⟨(⟨0, 1 / 2⟩ : ℂ), ?_, ?_⟩
-    · rw [hS]
-      norm_num
-    · norm_num [u, F, pow_two]
-  exact ⟨isOpen_univ, hF, hS, hclosure, hcompact, subset_univ _,
-    hzeroS, huzero, hmax, hnonconst⟩
+    rw [show u z = -z.im ^ 2 by simp [u, F, pow_two, hz.1], huzero]
+    exact neg_nonpos.mpr (sq_nonneg _)
+  exact ⟨isOpen_univ, hF, hS, hclosure, by
+    rw [hclosure, ← himage_closed]
+    exact isCompact_Icc.image he, subset_univ _, by rw [hS]; norm_num, huzero, hmax,
+    ⟨0, 1 / 2⟩, by rw [hS]; norm_num, by norm_num [u, F, pow_two]⟩

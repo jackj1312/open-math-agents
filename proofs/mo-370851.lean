@@ -14,10 +14,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_370851.main := by
     subst c
     subst f
     have hk : k ≠ 0 := by
-      intro hz
-      apply hdet
-      rw [hz]
-      ring
+      rintro rfl
+      exact hdet (by ring)
     have hp : 0 < a ^ 2 + b ^ 2 := by
       by_contra! hz
       have ha : a = 0 := by nlinarith
@@ -33,15 +31,11 @@ theorem OMA.solution : type_of% @OMA.S_mo_370851.main := by
       change U ^ 2 + V ^ 2 = 0 at hnull
       linear_combination hnull - V ^ 2 * I_sq
     have hbranch : (a = e ∧ d = -b) ∨ (a = -e ∧ d = b) := by
-      rcases mul_eq_zero.mp hprod with hz | hz
-      · have hr := congrArg Complex.re hz
-        have hi := congrArg Complex.im hz
-        simp [U, V, Complex.mul_re, Complex.mul_im] at hr hi
-        exact Or.inl ⟨by linarith, by linarith⟩
-      · have hr := congrArg Complex.re hz
-        have hi := congrArg Complex.im hz
-        simp [U, V, Complex.mul_re, Complex.mul_im] at hr hi
-        exact Or.inr ⟨by linarith, by linarith⟩
+      rcases mul_eq_zero.mp hprod with hz | hz <;>
+        (have hr := congrArg Complex.re hz
+         have hi := congrArg Complex.im hz
+         simp [U, V, Complex.mul_re, Complex.mul_im] at hr hi
+         first | exact Or.inl ⟨by linarith, by linarith⟩ | exact Or.inr ⟨by linarith, by linarith⟩)
     refine ⟨rfl, rfl, hk, div_pos hp (sq_pos_of_ne_zero hk), hbranch, ?_⟩
     intro u v U' V'
     rcases hbranch with ⟨ha, hd⟩ | ⟨ha, hd⟩
@@ -55,20 +49,12 @@ theorem OMA.solution : type_of% @OMA.S_mo_370851.main := by
   · rintro ⟨rfl, rfl, hk, hp, hbranch, _⟩ x y z
     have hab : a ^ 2 + b ^ 2 ≠ 0 := by
       intro hh
-      rw [hh, zero_div] at hp
-      exact (lt_irrefl 0) hp
+      simp [hh] at hp
     have hc : (a : ℂ) ^ 2 + (b : ℂ) ^ 2 ≠ 0 := by exact_mod_cast hab
     have hid : ((a : ℂ) * x + b * y + (0 : ℂ) * z) ^ 2 +
         ((d : ℂ) * x + e * y + (0 : ℂ) * z) ^ 2 =
         ((a : ℂ) ^ 2 + (b : ℂ) ^ 2) * (x ^ 2 + y ^ 2) := by
-      rcases hbranch with ⟨ha, hd⟩ | ⟨ha, hd⟩
-      · rw [← ha, hd]
-        push_cast
-        ring
-      · have he : e = -a := by linarith
-        rw [he, hd]
-        push_cast
-        ring
+      rcases hbranch with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> push_cast <;> ring
     push_cast
     rw [hid, mul_eq_zero]
     simp [hc]

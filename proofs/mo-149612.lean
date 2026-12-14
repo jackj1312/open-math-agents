@@ -32,18 +32,9 @@ theorem OMA.solution : type_of% @OMA.S_mo_149612.main := by
   have hbound : (4*p+17*r)^2 + 23*r^2 = 16 := by nlinarith
   have hr : r = 0 := by
     by_contra hh
-    have hrr : 1 ≤ r^2 := by
-      rcases lt_or_gt_of_ne hh with hh | hh
-      · have : r ≤ -1 := by omega
-        nlinarith
-      · have : 1 ≤ r := by omega
-        nlinarith
-    nlinarith [sq_nonneg (4*p+17*r)]
+    nlinarith [sq_nonneg (4*p+17*r), sq_pos_of_ne_zero hh]
   subst r
   norm_num at hn
-  have hp : p = 1 ∨ p = -1 := by
-    have : p^2 = 1 := by linarith
-    have : (p-1)*(p+1) = 0 := by nlinarith
-    rcases mul_eq_zero.mp this with hh | hh <;> omega
+  have hp : p = 1 ∨ p = -1 := sq_eq_one_iff.mp (by linarith)
   dsimp [A] at hA
   rcases hp with hp | hp <;> rcases he with he | he <;> norm_num [hp, he] at hA

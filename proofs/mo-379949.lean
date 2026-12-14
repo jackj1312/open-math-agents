@@ -15,30 +15,16 @@ theorem OMA.solution : type_of% @OMA.S_mo_379949.main := by
     rw [← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hC]
   have hMinvH : Matrix.conjTranspose ((Matrix.conjTranspose B * B)⁻¹) =
       (Matrix.conjTranspose B * B)⁻¹ := by
-    have h := Matrix.conjTranspose_nonsing_inv (Matrix.conjTranspose B * B)
-    first
-      | simpa [Matrix.conjTranspose_mul] using h
-      | simpa [Matrix.conjTranspose_mul] using h.symm
+    rw [Matrix.conjTranspose_nonsing_inv, Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose]
   have hNinvH : Matrix.conjTranspose ((C * Matrix.conjTranspose C)⁻¹) =
       (C * Matrix.conjTranspose C)⁻¹ := by
-    have h := Matrix.conjTranspose_nonsing_inv (C * Matrix.conjTranspose C)
-    first
-      | simpa [Matrix.conjTranspose_mul] using h
-      | simpa [Matrix.conjTranspose_mul] using h.symm
+    rw [Matrix.conjTranspose_nonsing_inv, Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose]
   have hAX : (B * C) * (Cp * Bp) = B * Bp := by
-    calc
-      (B * C) * (Cp * Bp) = B * (C * Cp) * Bp := by
-        simp only [Matrix.mul_assoc]
-      _ = B * Bp := by
-        rw [hCp]
-        simp
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc C, hCp, Matrix.one_mul]
   have hXA : (Cp * Bp) * (B * C) = Cp * C := by
-    calc
-      (Cp * Bp) * (B * C) = Cp * (Bp * B) * C := by
-        simp only [Matrix.mul_assoc]
-      _ = Cp * C := by
-        rw [hBp]
-        simp
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc Bp, hBp, Matrix.one_mul]
   have hBpH : Matrix.conjTranspose (B * Bp) = B * Bp := by
     dsimp [Bp]
     rw [Matrix.conjTranspose_mul]
@@ -54,21 +40,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_379949.main := by
   unfold OMA.S_mo_379949.IsMoorePenrose
   rw [hdecomp]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · calc
-      (B * C) * (Cp * Bp) * (B * C) =
-          B * (C * Cp) * (Bp * B) * C := by
-        simp only [Matrix.mul_assoc]
-      _ = B * C := by
-        rw [hCp, hBp]
-        simp
-  · calc
-      (Cp * Bp) * (B * C) * (Cp * Bp) =
-          Cp * (Bp * B) * (C * Cp) * Bp := by
-        simp only [Matrix.mul_assoc]
-      _ = Cp * Bp := by
-        rw [hBp, hCp]
-        simp
-  · rw [hAX]
-    exact hBpH
-  · rw [hXA]
-    exact hCpH
+  · rw [hAX, Matrix.mul_assoc, ← Matrix.mul_assoc Bp, hBp, Matrix.one_mul]
+  · rw [hXA, Matrix.mul_assoc, ← Matrix.mul_assoc C, hCp, Matrix.one_mul]
+  · rwa [hAX]
+  · rwa [hXA]
